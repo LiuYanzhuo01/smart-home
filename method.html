@@ -3,397 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tools, FAQ & Checklist | Best Smart Home Security System</title>
-    <meta name="description" content="Use our compatibility checker, read our home security checklist, and find answers to frequently asked questions about the best smart home security system.">
+    <title>Smart Security Hub | Best Systems &amp; Cameras</title>
     <style>
-        :root {
-            --primary: #2563eb; --primary-dark: #1e40af; --dark: #0f172a;
-            --text: #334155; --bg: #f8fafc; --card-bg: #ffffff;
-            --success: #10b981; --error: #ef4444; --warning: #f59e0b;
-            --ai-color: #8b5cf6;
-        }
+        :root { --primary: #2563eb; --primary-dark: #1e40af; --dark: #0f172a; --text: #334155; --bg: #f8fafc; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
         body { background-color: var(--bg); color: var(--text); line-height: 1.7; }
-
-        header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%); color: white; padding: 4rem 2rem 3rem; text-align: center; }
-        header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; }
-        header p { font-size: 1.1rem; opacity: 0.9; }
-
-        nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.05); padding: 1rem 2rem; display: flex; justify-content: center; gap: 1.5rem; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
-        nav a { text-decoration: none; color: var(--primary-dark); font-weight: 600; font-size: 1rem; padding: 0.5rem 0; position: relative; transition: color 0.3s; }
-        nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 3px; background: var(--primary); transition: width 0.3s ease; border-radius: 3px; }
-        nav a:hover::after, nav a.active::after { width: 100%; }
-
-        .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
-
-        .section-card { background: var(--card-bg); border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 3rem; border-top: 5px solid var(--primary); }
-        .section-card h2 { font-size: 1.6rem; color: var(--dark); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
-
-        /* --- 丰富版 Compatibility Checker 样式 --- */
-        .category-title { font-size: 0.85rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin: 1.5rem 0 0.8rem; }
-        .category-title:first-of-type { margin-top: 0; }
-
-        .compat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.8rem; }
-        .compat-btn { padding: 1rem; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; cursor: pointer; font-weight: 600; transition: all 0.2s; font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; color: var(--text); }
-        .compat-btn:hover { background: #f1f5f9; transform: translateY(-2px); border-color: #cbd5e1; }
-        .compat-btn.selected { border-color: var(--primary); background: #eff6ff; color: var(--primary-dark); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1); }
-
-        .compat-result { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border-left: 5px solid var(--primary); display: none; margin-top: 1.5rem; align-items: flex-start; gap: 1rem; }
-        .compat-result.show { display: flex; animation: fadeIn 0.4s ease; }
-        .res-icon { font-size: 2rem; line-height: 1; }
-        .res-content { flex: 1; }
-        .res-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.3rem; }
-        .res-desc { font-size: 0.95rem; color: #475569; }
-
-        .res-success { border-left-color: var(--success); background: #f0fdf4; }
-        .res-success .res-title { color: #166534; }
-        .res-warning { border-left-color: var(--warning); background: #fffbeb; }
-        .res-warning .res-title { color: #b45309; }
-        .res-error { border-left-color: var(--error); background: #fef2f2; }
-        .res-error .res-title { color: #991b1b; }
-
-        /* --- Checklist 样式 --- */
-        .checklist-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: #f8fafc; border-radius: 8px; margin-bottom: 1rem; cursor: pointer; transition: background 0.2s; }
-        .checklist-item:hover { background: #f1f5f9; }
-        .checklist-item input[type="checkbox"] { width: 24px; height: 24px; margin-top: 2px; accent-color: var(--success); cursor: pointer; }
-        .checklist-text h4 { color: var(--dark); font-size: 1.05rem; margin-bottom: 0.2rem; }
-        .checklist-text p { font-size: 0.9rem; color: #64748b; }
-        .progress-container { width: 100%; background: #e2e8f0; height: 10px; border-radius: 5px; margin-top: 1.5rem; overflow: hidden; }
-        .progress-bar { height: 100%; background: var(--success); width: 0%; transition: width 0.3s ease; }
-        .progress-text { font-size: 0.9rem; font-weight: 600; color: var(--success); margin-top: 0.5rem; text-align: right; }
-
-        /* --- FAQ 搜索与列表样式 --- */
-        .faq-search-box { position: relative; margin-bottom: 1.5rem; }
-        .faq-search-box input { width: 100%; padding: 1rem 1rem 1rem 3rem; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 1rem; outline: none; transition: border-color 0.3s; }
-        .faq-search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px #eff6ff; }
-        .faq-search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: #94a3b8; }
-
-        .faq-item { border-bottom: 1px solid #e2e8f0; padding: 1rem 0; }
-        .faq-item:last-child { border-bottom: none; }
-        .faq-question { font-weight: 700; color: var(--dark); font-size: 1.1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .faq-question:hover { color: var(--primary); }
-        .faq-answer { display: none; padding-top: 0.8rem; color: #475569; font-size: 0.95rem; }
-        .faq-answer.show { display: block; animation: fadeIn 0.3s; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        .no-results { color: #ef4444; font-style: italic; text-align: center; padding: 2rem 0; display: none; }
-
-        footer { text-align: center; padding: 2.5rem; color: #64748b; border-top: 1px solid #e2e8f0; background: white; margin-top: 3rem;}
+        header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%); color: white; padding: 5rem 2rem 4rem; text-align: center; }
+        header h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; color: #ffffff; }
+        
+        .breadcrumbs { max-width: 1000px; margin: 1.5rem auto 0; padding: 0 2rem; font-size: 0.95rem; color: #64748b; text-align: center; }
+        .breadcrumbs a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        
+        nav { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.05); padding: 1.2rem; display: flex; justify-content: center; gap: 3rem; position: sticky; top: 0; z-index: 100; margin-bottom: 3rem; }
+        nav a { text-decoration: none; color: var(--primary-dark); font-weight: 600; font-size: 1.05rem; padding: 0.5rem 0; border-bottom: 3px solid transparent; }
+        nav a:hover, nav a.active { border-bottom-color: var(--primary); }
+        
+        .container { max-width: 900px; margin: 0 auto 2rem; padding: 0 2rem; }
+        .section-card { background: white; border-radius: 16px; padding: 3rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem; border-top: 5px solid var(--primary); }
+        .section-card h2 { font-size: 1.8rem; color: var(--dark); margin-bottom: 1rem; }
+        
+        .stats-row { display: flex; justify-content: space-around; background: #eff6ff; border-radius: 12px; padding: 1.5rem; margin: 2rem 0; border: 1px solid #bfdbfe; }
+        .stat-item { text-align: center; }
+        .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--primary-dark); }
+        .stat-label { font-size: 0.85rem; color: #475569; text-transform: uppercase; font-weight: 600; }
+        
+        .content-text { font-size: 1.05rem; color: #475569; margin-bottom: 1.5rem; }
+        
+        .child-links { margin-top: 2rem; padding: 1.5rem; background: #f8fafc; border-radius: 12px; border-left: 4px solid var(--primary); }
+        .child-links a { display: block; margin-top: 0.5rem; color: var(--primary); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+        
+        /* 新增底部大按钮 */
+        .back-container { max-width: 900px; margin: 0 auto 4rem; padding: 0 2rem; text-align: center; }
+        .back-btn { display: inline-block; background: #e2e8f0; color: var(--dark); padding: 1rem 2rem; border-radius: 8px; font-weight: bold; text-decoration: none; transition: 0.3s; }
+        .back-btn:hover { background: #cbd5e1; }
     </style>
 </head>
 <body>
-
 <header>
-    <h1>Tools & Resources</h1>
-    <p>Everything you need to secure your smart home.</p>
+    <h1>Smart Security Overview</h1>
+    <p>Your comprehensive guide to protecting what matters most.</p>
 </header>
 
+<div class="breadcrumbs"><a href="index.html">Home Hub</a> → Smart Security</div>
+
 <nav>
-    <a href="index.html">Overview</a>
-    <a href="method.html" class="active">Tools & Features</a>
-    <a href="simulator.html">AI Package Builder</a>
-    <a href="faq.html">FAQ & Blog</a>
-    <a href="results.html">Why Choose Us</a>
+    <a href="method.html" class="active">Security Overview</a>
+    <a href="security-details.html">Checklist &amp; Deep Dive</a>
 </nav>
 
 <div class="container">
-
-    <!-- 1. 全量恢复的兼容性检查器 -->
     <div class="section-card">
-        <h2>🔍 Device Compatibility Checker</h2>
-        <p style="margin-bottom: 1.5rem; color: #64748b;">Select any device or ecosystem you currently use to see if our <strong>best smart home security system</strong> works with it.</p>
-
-        <div class="category-title">1. Voice Assistants</div>
-        <div class="compat-grid">
-            <button class="compat-btn" onclick="checkCompat('Apple', this)"><span>🍎</span> Apple HomeKit</button>
-            <button class="compat-btn" onclick="checkCompat('Google', this)"><span>🌐</span> Google Home</button>
-            <button class="compat-btn" onclick="checkCompat('Amazon', this)"><span>📦</span> Amazon Alexa</button>
-            <button class="compat-btn" onclick="checkCompat('Samsung', this)"><span>💠</span> Samsung SmartThings</button>
+        <h2>🛡️ The Foundation of a Smart Home</h2>
+        <p class="content-text">Welcome to the macro-level overview. Before you buy any hardware, it's crucial to understand what a modern <strong>best smart home security system</strong> looks like in 2024.</p>
+        <p class="content-text">Integrating security into your smart home means moving beyond traditional CCTV. You now have access to AI-driven analytics that can differentiate between a stray cat and a human intruder.</p>
+        
+        <div class="stats-row">
+            <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Monitoring</div></div>
+            <div class="stat-item"><div class="stat-num">4K</div><div class="stat-label">Ultra HD</div></div>
+            <div class="stat-item"><div class="stat-num">AI</div><div class="stat-label">Detection</div></div>
         </div>
 
-        <div class="category-title">2. Mobile Ecosystems</div>
-        <div class="compat-grid">
-            <button class="compat-btn" onclick="checkCompat('Xiaomi', this)"><span>📱</span> Xiaomi Mi Home</button>
-            <button class="compat-btn" onclick="checkCompat('Huawei', this)"><span>📶</span> Huawei HiLink</button>
-            <button class="compat-btn" onclick="checkCompat('Tuya', this)"><span>🌍</span> Tuya Smart</button>
-        </div>
-
-        <div class="category-title">3. Network & Routers</div>
-        <div class="compat-grid">
-            <button class="compat-btn" onclick="checkCompat('Router_Dual', this)"><span>📡</span> Dual-Band Router</button>
-            <button class="compat-btn" onclick="checkCompat('Router_Mesh', this)"><span>🕸️</span> Mesh Wi-Fi System</button>
-            <button class="compat-btn" onclick="checkCompat('Router_Old', this)"><span>📻</span> Old 2.4GHz Only</button>
-        </div>
-
-        <div class="category-title">4. Other Smart Devices</div>
-        <div class="compat-grid">
-            <button class="compat-btn" onclick="checkCompat('Ring', this)"><span>🔔</span> Ring Doorbell</button>
-            <button class="compat-btn" onclick="checkCompat('Nest', this)"><span>🌡️</span> Nest Thermostat</button>
-            <button class="compat-btn" onclick="checkCompat('Philips', this)"><span>💡</span> Philips Hue</button>
-        </div>
-
-        <div class="category-title">5. Traditional or New</div>
-        <div class="compat-grid">
-            <button class="compat-btn" onclick="checkCompat('ADT', this)"><span>🛡️</span> Old ADT System</button>
-            <button class="compat-btn" onclick="checkCompat('None', this)"><span>🚫</span> Just Starting Out</button>
-        </div>
-
-        <!-- 结果展示区 -->
-        <div class="compat-result" id="compat-res">
-            <div class="res-icon" id="res-icon">🔍</div>
-            <div class="res-content">
-                <div class="res-title" id="res-title"></div>
-                <div class="res-desc" id="res-desc"></div>
-            </div>
+        <p class="content-text">A complete system involves not just cameras, but also smart locks, motion sensors, and a central hub. You need to ensure your Wi-Fi infrastructure can handle the devices.</p>
+        
+        <div class="child-links">
+            <h3>Go Deeper into Security (Level 2 & 3):</h3>
+            <a href="security-details.html">→ Explore Compatibility Checker & Security Checklist</a>
         </div>
     </div>
-
-    <!-- 2. Home Security Checklist -->
-    <div class="section-card">
-        <h2>✅ Home Security Checklist</h2>
-        <p style="margin-bottom: 1.5rem; color: #64748b;">Tick off the items you have already secured. If your score is low, you need our <strong>smart home devices for beginners</strong>.</p>
-
-        <label class="checklist-item">
-            <input type="checkbox" onchange="updateProgress()">
-            <div class="checklist-text">
-                <h4>Front Door Protection</h4>
-                <p>Do you have a smart lock or video doorbell installed?</p>
-            </div>
-        </label>
-        <label class="checklist-item">
-            <input type="checkbox" onchange="updateProgress()">
-            <div class="checklist-text">
-                <h4>Camera Coverage</h4>
-                <p>Do you have a home security camera system covering the living room and backyard?</p>
-            </div>
-        </label>
-        <label class="checklist-item">
-            <input type="checkbox" onchange="updateProgress()">
-            <div class="checklist-text">
-                <h4>Window Sensors</h4>
-                <p>Are all ground-floor windows equipped with motion sensors?</p>
-            </div>
-        </label>
-        <label class="checklist-item">
-            <input type="checkbox" onchange="updateProgress()">
-            <div class="checklist-text">
-                <h4>Fire Safety</h4>
-                <p>Do you have smart smoke detectors connected to your network?</p>
-            </div>
-        </label>
-
-        <div class="progress-container">
-            <div class="progress-bar" id="prog-bar"></div>
-        </div>
-        <div class="progress-text" id="prog-text">0% Secured</div>
-    </div>
-
-    <!-- 3. FAQ (带搜索功能) -->
-    <div class="section-card">
-        <h2>❓ Frequently Asked Questions</h2>
-
-        <div class="faq-search-box">
-            <span class="faq-search-icon">🔍</span>
-            <input type="text" id="faq-search" placeholder="Search for answers (e.g., 'install', 'Wi-Fi', 'price')..." onkeyup="searchFAQ()">
-        </div>
-
-        <div id="faq-list">
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    Do I need a professional to install the system? <span>▼</span>
-                </div>
-                <div class="faq-answer">
-                    No, our system is designed for DIY installation. It is ranked as the best smart home security system for beginners. Everything you need is in the box.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    Is there a monthly subscription fee? <span>▼</span>
-                </div>
-                <div class="faq-answer">
-                    Basic live streaming and alerts are completely free. We only offer a premium cloud storage plan if you want to save video history.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    Does the smart lock work if the Wi-Fi goes down? <span>▼</span>
-                </div>
-                <div class="faq-answer">
-                    Yes, you can still use your physical key or the keypad on the lock. The Wi-Fi is only needed for remote control via the app.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    What is the warranty policy? <span>▼</span>
-                </div>
-                <div class="faq-answer">
-                    We offer a 1-year limited warranty on all hardware, plus a 30-day money-back guarantee if you are not satisfied.
-                </div>
-            </div>
-        </div>
-
-        <div id="no-results" class="no-results">No matching questions found. Try searching "Wi-Fi" or "install".</div>
-    </div>
-
 </div>
 
-<footer>
-    Best Smart Home Security System &middot; AI Cameras &amp; Smart Locks &middot; 2024
-</footer>
-
-<script>
-    // --- 丰富的兼容性测试逻辑 ---
-    function checkCompat(brand, btn) {
-        document.querySelectorAll('.compat-btn').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-
-        const resBox = document.getElementById('compat-res');
-        const resIcon = document.getElementById('res-icon');
-        const resTitle = document.getElementById('res-title');
-        const resDesc = document.getElementById('res-desc');
-
-        resBox.className = 'compat-result show';
-
-        switch(brand) {
-            case 'Apple':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Fully Compatible with Apple HomeKit';
-                resDesc.innerText = 'Seamlessly control your smart lock via Siri and view camera feeds on your Apple Watch.';
-                break;
-            case 'Google':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Fully Compatible with Google Home';
-                resDesc.innerText = 'Use voice commands with Google Assistant to arm the system or stream video to your Nest Hub.';
-                break;
-            case 'Amazon':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Fully Compatible with Amazon Alexa';
-                resDesc.innerText = 'Connects directly to Echo devices. Use Alexa routines to lock doors automatically at night.';
-                break;
-            case 'Samsung':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Fully Compatible with SmartThings';
-                resDesc.innerText = 'Integrates into the SmartThings ecosystem for advanced automation with your Samsung appliances.';
-                break;
-            case 'Xiaomi':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Compatible with Xiaomi Mi Home';
-                resDesc.innerText = 'Our devices sync perfectly with the Mi Home app, making it the best smart home security system for Xiaomi users.';
-                break;
-            case 'Huawei':
-                resBox.classList.add('res-warning'); resIcon.innerText = '⚠️';
-                resTitle.innerText = 'Partially Compatible with Huawei';
-                resDesc.innerText = 'Basic automations work via HiLink. Full AI camera features require our native app (update coming soon).';
-                break;
-            case 'Tuya':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Works with Tuya Smart';
-                resDesc.innerText = 'Devices are built on the Tuya platform, guaranteeing 100% compatibility with your existing setup.';
-                break;
-            case 'Router_Dual':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Perfect Network Match';
-                resDesc.innerText = 'Your dual-band router is ideal. Connect the cameras to the 2.4GHz band for maximum range and stability.';
-                break;
-            case 'Router_Mesh':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Excellent Choice';
-                resDesc.innerText = 'Mesh networks are perfect for smart homes. You will experience zero dead zones for your home security camera system.';
-                break;
-            case 'Router_Old':
-                resBox.classList.add('res-warning'); resIcon.innerText = '⚠️';
-                resTitle.innerText = 'Action Required';
-                resDesc.innerText = 'Your router only supports 2.4GHz. While this works, we recommend upgrading to a dual-band router for HD video streaming.';
-                break;
-            case 'Ring':
-                resBox.classList.add('res-warning'); resIcon.innerText = '⚠️';
-                resTitle.innerText = 'Rival Ecosystem Detected';
-                resDesc.innerText = 'Our system cannot directly link with Ring. However, you can run both apps in parallel, and we recommend our cameras for better AI detection.';
-                break;
-            case 'Nest':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Works Great via Google Home';
-                resDesc.innerText = 'Since Nest runs on Google Home, our system can trigger temperature changes when you arm or disarm the security system.';
-                break;
-            case 'Philips':
-                resBox.classList.add('res-success'); resIcon.innerText = '✅';
-                resTitle.innerText = 'Perfect Automation Partner';
-                resDesc.innerText = 'Use our motion sensors to trigger Philips Hue lights. Flash the lights red when the security camera detects motion.';
-                break;
-            case 'ADT':
-                resBox.classList.add('res-error'); resIcon.innerText = '❌';
-                resTitle.innerText = 'Not Directly Compatible';
-                resDesc.innerText = 'Old ADT hardwired systems use proprietary protocols. We recommend replacing them with our modern, contract-free smart home system.';
-                break;
-            case 'None':
-                resBox.classList.add('res-success'); resIcon.innerText = '🌟';
-                resTitle.innerText = 'Great Choice for Beginners!';
-                resDesc.innerText = 'Our system includes a free central hub. As the best smart home security system for beginners, we guide you step-by-step from scratch.';
-                break;
-        }
-    }
-
-    // --- Checklist 进度条逻辑 ---
-    function updateProgress() {
-        const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
-        const checked = document.querySelectorAll('.checklist-item input[type="checkbox"]:checked').length;
-        const total = checkboxes.length;
-
-        const percentage = Math.round((checked / total) * 100);
-
-        document.getElementById('prog-bar').style.width = percentage + '%';
-        document.getElementById('prog-text').innerText = percentage + '% Secured';
-
-        if (percentage === 100) {
-            document.getElementById('prog-text').innerText = '🎉 100% Secured! Excellent job.';
-        }
-    }
-
-    // --- FAQ 展开/折叠逻辑 ---
-    function toggleFaq(element) {
-        const answer = element.nextElementSibling;
-        const icon = element.querySelector('span');
-
-        if (answer.classList.contains('show')) {
-            answer.classList.remove('show');
-            icon.innerText = '▼';
-        } else {
-            document.querySelectorAll('.faq-answer').forEach(ans => ans.classList.remove('show'));
-            document.querySelectorAll('.faq-question span').forEach(sp => sp.innerText = '▼');
-            answer.classList.add('show');
-            icon.innerText = '▲';
-        }
-    }
-
-    // --- FAQ 搜索过滤逻辑 ---
-    function searchFAQ() {
-        const input = document.getElementById('faq-search').value.toLowerCase();
-        const items = document.querySelectorAll('.faq-item');
-        const noResultsMsg = document.getElementById('no-results');
-        let hasResults = false;
-
-        items.forEach(item => {
-            const questionText = item.querySelector('.faq-question').innerText.toLowerCase();
-            const answerText = item.querySelector('.faq-answer').innerText.toLowerCase();
-
-            if (questionText.includes(input) || answerText.includes(input)) {
-                item.style.display = 'block';
-                hasResults = true;
-            } else {
-                item.style.display = 'none';
-            }
-        });
-
-        if (!hasResults) {
-            noResultsMsg.style.display = 'block';
-        } else {
-            noResultsMsg.style.display = 'none';
-        }
-    }
-</script>
-
+<!-- 底部返回按钮 -->
+<div class="back-container">
+    <a href="index.html" class="back-btn">← Return to Home Hub</a>
+</div>
 </body>
 </html>

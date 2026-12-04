@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Compatibility & Checklist | Smart Security Details</title>
+    <style>
+        :root { --primary: #2563eb; --dark: #0f172a; --text: #334155; --bg: #f8fafc; --success: #10b981; --warning: #f59e0b; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.7; }
+        header { background: linear-gradient(135deg, var(--dark) 0%, #1e40af 100%); color: white; padding: 4rem 2rem 3rem; text-align: center; }
+        header h1 { font-size: 2.5rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem; }
+        
+        .breadcrumbs { max-width: 1000px; margin: 1.5rem auto 0; padding: 0 2rem; font-size: 0.95rem; color: #64748b; text-align: center; }
+        .breadcrumbs a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        
+        nav { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.05); padding: 1.2rem; display: flex; justify-content: center; gap: 3rem; position: sticky; top: 0; z-index: 100; margin-bottom: 3rem; }
+        nav a { text-decoration: none; color: var(--primary-dark); font-weight: 600; font-size: 1.05rem; padding: 0.5rem 0; border-bottom: 3px solid transparent; }
+        nav a:hover, nav a.active { border-bottom-color: var(--primary); }
+        
+        .container { max-width: 1100px; margin: 0 auto 2rem; padding: 0 2rem; }
+        .section-card { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem; border-top: 5px solid var(--primary); }
+        .section-card h2 { font-size: 1.6rem; color: var(--dark); margin-bottom: 1rem; }
+        .desc-text { color: #64748b; margin-bottom: 1.5rem; }
+        
+        .category-title { font-size: 0.85rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin: 1.5rem 0 0.8rem; }
+        .compat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; }
+        .compat-btn { padding: 1rem; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.2s; font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+        .compat-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+        .compat-btn.selected { border-color: var(--primary); background: #eff6ff; color: #1e40af; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1); }
+        .compat-result { display: none; background: #f0fdf4; border-left: 5px solid var(--success); padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; }
+        .compat-result.show { display: block; }
+        .compat-result.warning { background: #fffbeb; border-left-color: var(--warning); }
+
+        .checklist-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1.2rem; background: #f8fafc; border-radius: 8px; margin-bottom: 1rem; cursor: pointer; border: 1px solid #e2e8f0; }
+        .checklist-item input { width: 24px; height: 24px; accent-color: var(--success); margin-top: 2px; cursor: pointer;}
+        .progress-container { width: 100%; background: #e2e8f0; height: 12px; border-radius: 6px; margin-top: 1.5rem; overflow: hidden; }
+        .progress-bar { height: 100%; background: var(--success); width: 0%; transition: 0.3s; }
+        .progress-text { text-align: right; font-weight: bold; color: var(--success); margin-top: 0.5rem; font-size: 1.1rem;}
+
+        /* 严格遵循层级：只返回上一级 */
+        .back-container { max-width: 1100px; margin: 0 auto 4rem; padding: 0 2rem; text-align: center; }
+        .back-btn { display: inline-block; background: var(--primary); color: white; padding: 1rem 2rem; border-radius: 8px; font-weight: bold; text-decoration: none; transition: 0.3s; }
+        .back-btn:hover { background: #1e40af; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Compatibility & Security Checklist</h1>
+    <p>Ensure your ecosystem is ready for the upgrade.</p>
+</header>
+
+<div class="breadcrumbs"><a href="method.html">Smart Security Overview</a> → Details</div>
+
+<nav>
+    <a href="method.html">Security Overview</a>
+    <a href="security-details.html" class="active">Checklist &amp; Deep Dive</a>
+</nav>
+
+<div class="container">
+    <div class="section-card">
+        <h2>🔍 Device Compatibility Checker</h2>
+        <p class="desc-text">Before investing, check if the new hardware communicates effectively with your existing ecosystem.</p>
+        
+        <div class="category-title">1. Voice Assistants</div>
+        <div class="compat-grid">
+            <button class="compat-btn" onclick="checkCompat('Apple', this)"><span>🍎</span> Apple HomeKit</button>
+            <button class="compat-btn" onclick="checkCompat('Google', this)"><span>🌐</span> Google Home</button>
+            <button class="compat-btn" onclick="checkCompat('Amazon', this)"><span>📦</span> Amazon Alexa</button>
+        </div>
+
+        <div class="category-title">2. Mobile Ecosystems</div>
+        <div class="compat-grid">
+            <button class="compat-btn" onclick="checkCompat('Xiaomi', this)"><span>📱</span> Xiaomi Mi Home</button>
+            <button class="compat-btn" onclick="checkCompat('Huawei', this)"><span>📶</span> Huawei HiLink</button>
+        </div>
+
+        <div class="category-title">3. Network & Routers</div>
+        <div class="compat-grid">
+            <button class="compat-btn" onclick="checkCompat('Router_Old', this)"><span>📻</span> Old 2.4GHz Only</button>
+            <button class="compat-btn" onclick="checkCompat('Router_Mesh', this)"><span>🕸️</span> Mesh Wi-Fi System</button>
+        </div>
+
+        <div class="compat-result" id="compat-res">
+            <strong id="res-title" style="font-size:1.2rem;"></strong><br>
+            <span id="res-desc"></span>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <h2>✅ Home Security Checklist</h2>
+        <p class="desc-text">A truly secure home has multiple layers of defense. Tick off the items you have secured.</p>
+        
+        <label class="checklist-item"><input type="checkbox" onchange="updateProgress()"><div><h4>Front Door Protection</h4><p>Do you have a smart lock or video doorbell installed?</p></div></label>
+        <label class="checklist-item"><input type="checkbox" onchange="updateProgress()"><div><h4>Camera Coverage</h4><p>Do you have a home security camera system covering the living room and backyard?</p></div></label>
+        <label class="checklist-item"><input type="checkbox" onchange="updateProgress()"><div><h4>Window Sensors</h4><p>Are all ground-floor windows equipped with motion or entry sensors?</p></div></label>
+        <label class="checklist-item"><input type="checkbox" onchange="updateProgress()"><div><h4>Fire Safety</h4><p>Do you have smart smoke detectors connected to your network?</p></div></label>
+        
+        <div class="progress-container"><div class="progress-bar" id="prog-bar"></div></div>
+        <div class="progress-text" id="prog-text">0% Secured</div>
+    </div>
+</div>
+
+<!-- 严格遵循层级：只返回上一级 Overview -->
+<div class="back-container">
+    <a href="method.html" class="back-btn">← Return to Security Overview</a>
+</div>
+
+<script>
+    function checkCompat(brand, btn) {
+        document.querySelectorAll('.compat-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const res = document.getElementById('compat-res');
+        res.className = 'compat-result show';
+        if(brand==='Router_Old' || brand==='Huawei') { res.classList.add('warning'); document.getElementById('res-title').innerText='⚠️ Partially Compatible'; document.getElementById('res-desc').innerText='Works, but upgrading hardware or app settings is recommended.'; } 
+        else { document.getElementById('res-title').innerText='✅ Fully Compatible'; document.getElementById('res-desc').innerText='Seamlessly integrates with your ecosystem.'; }
+    }
+    function updateProgress() {
+        const total = document.querySelectorAll('.checklist-item input').length;
+        const checked = document.querySelectorAll('.checklist-item input:checked').length;
+        const pct = Math.round((checked/total)*100);
+        document.getElementById('prog-bar').style.width = pct + '%';
+        document.getElementById('prog-text').innerText = pct + '% Secured';
+    }
+</script>
+</body>
+</html>

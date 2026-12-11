@@ -8,9 +8,12 @@
         :root { --primary: #8b5cf6; --primary-dark: #6d28d9; --dark: #0f172a; --text: #334155; --bg: #f8fafc; --success: #10b981; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.7; }
-        header { background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: white; padding: 5rem 2rem 4rem; text-align: center; }
+        header { background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: white; padding: 5rem 2rem 4rem; text-align: center; position: relative; }
         header h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; color: #ffffff; }
         
+        .lang-selector { position: absolute; top: 1.5rem; right: 2rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); padding: 0.5rem 1rem; border-radius: 8px; color: white; cursor: pointer; outline: none; }
+        .lang-selector option { color: var(--dark); background: white; }
+
         .geo-bar { background: #0f172a; color: #10b981; text-align: center; padding: 0.5rem; font-size: 0.9rem; font-weight: 600; }
         
         .breadcrumbs { max-width: 1000px; margin: 1.5rem auto 0; padding: 0 2rem; font-size: 0.95rem; color: #64748b; text-align: center; }
@@ -47,123 +50,215 @@
     </style>
 </head>
 <body>
-<div class="geo-bar" id="geo-bar">📍 Detecting your location...</div>
+<div class="geo-bar" id="geo-bar" data-i18n="geo_detecting">📍 Detecting your location...</div>
 
 <header>
-    <h1>Home Automation Guide</h1>
-    <p>Personalized for your region.</p>
+    <select class="lang-selector" id="langSwitcher" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="zh">中文</option>
+    </select>
+
+    <h1 data-i18n="header_title">Home Automation Guide</h1>
+    <p data-i18n="header_desc">Personalized for your region.</p>
 </header>
 
-<div class="breadcrumbs"><a href="index.html">Home Hub</a> → Automation Guide</div>
+<div class="breadcrumbs"><a href="index.html" data-i18n="breadcrumb_home">Home Hub</a> → <span data-i18n="breadcrumb_current">Automation Guide</span></div>
 
 <nav>
-    <a href="simulator.html" class="active">Automation Overview</a>
-    <a href="automation-details.html">FAQ, Blog &amp; Feedback</a>
+    <a href="simulator.html" class="active" data-i18n="nav_overview">Automation Overview</a>
+    <a href="automation-details.html" data-i18n="nav_details">FAQ, Blog & Feedback</a>
 </nav>
 
 <div class="container">
     <div class="layout">
         <div class="section-card">
-            <h2>🤖 Custom Setup Builder</h2>
+            <h2 data-i18n="builder_title">🤖 Custom Setup Builder</h2>
             
             <div class="region-content content-ee" id="region-ee">
-                <h3>🇷🇺 Eastern Europe Exclusive (BY/RU)</h3>
-                <p>We detected you are from Eastern Europe. We recommend our <strong>Xiaomi / Huawei compatible</strong> smart locks and cameras. Prices are converted to local currency.</p>
+                <h3 data-i18n="banner_ee_title">🇷🇺 Eastern Europe Exclusive</h3>
+                <p data-i18n="banner_ee_desc">We detected you are from Eastern Europe. We recommend our Xiaomi / Huawei devices. Prices are in local currency.</p>
             </div>
             <div class="region-content content-asia" id="region-asia">
-                <h3>🇨🇳 Asia Pacific Exclusive (CN/SG)</h3>
-                <p>Welcome! For our Asian users, we offer special bundles including the <strong>Tuya Smart</strong> ecosystem and fast local shipping.</p>
+                <h3 data-i18n="banner_asia_title">🇨🇳 Asia Pacific Exclusive</h3>
+                <p data-i18n="banner_asia_desc">For our Asian users, we offer special bundles including the Tuya Smart ecosystem.</p>
             </div>
             <div class="region-content content-na" id="region-na">
-                <h3>🇺🇸 North America Exclusive (US/CA)</h3>
-                <p>Welcome! For North America, we highly recommend our <strong>Apple HomeKit</strong> and <strong>Amazon Alexa</strong> compatible devices.</p>
+                <h3 data-i18n="banner_na_title">🇺🇸 North America Exclusive</h3>
+                <p data-i18n="banner_na_desc">For North America, we recommend Apple HomeKit and Amazon Alexa compatible devices.</p>
             </div>
             <div class="region-content content-default" id="region-default">
-                <h3>🌍 Global Welcome</h3>
-                <p>Welcome to our store! We ship globally and support all major ecosystems. (Location couldn't be detected or is outside our specific regions).</p>
+                <h3 data-i18n="banner_default_title">🌍 Global Welcome</h3>
+                <p data-i18n="banner_default_desc">Welcome to our store! We ship globally and support all major ecosystems.</p>
             </div>
 
             <div class="product-item">
-                <div><strong>AI Security Camera</strong><br><span class="price-tag" data-usd="150" style="color:var(--primary); font-weight:bold;">$150</span></div>
+                <div><strong data-i18n="prod_cam">AI Security Camera</strong><br><span class="price-tag" data-usd="150" style="color:var(--primary); font-weight:bold;">$150</span></div>
                 <div class="qty-controls"><button class="q-btn" onclick="updateQty('cam', -1)">-</button><span id="qty-cam" style="font-weight:bold; width:20px; text-align:center;">0</span><button class="q-btn" onclick="updateQty('cam', 1)">+</button></div>
             </div>
             <div class="product-item">
-                <div><strong>Smart Lock</strong><br><span class="price-tag" data-usd="200" style="color:var(--primary); font-weight:bold;">$200</span></div>
+                <div><strong data-i18n="prod_lock">Smart Lock</strong><br><span class="price-tag" data-usd="200" style="color:var(--primary); font-weight:bold;">$200</span></div>
                 <div class="qty-controls"><button class="q-btn" onclick="updateQty('lock', -1)">-</button><span id="qty-lock" style="font-weight:bold; width:20px; text-align:center;">0</span><button class="q-btn" onclick="updateQty('lock', 1)">+</button></div>
             </div>
         </div>
         
         <div class="summary-card">
-            <h3>Live Quote Summary</h3>
+            <h3 data-i18n="summary_title">Live Quote Summary</h3>
             <div id="summary-list" style="min-height:100px; margin-top:1rem;">
-                <p style="color:#94a3b8; font-style:italic;">No devices selected yet.</p>
+                <p data-i18n="summary_empty" style="color:#94a3b8; font-style:italic;">No devices selected yet.</p>
             </div>
-            <div class="summary-total"><span>Total:</span><span id="total-price">$0</span></div>
-            <button style="width:100%; background:var(--primary); color:white; border:none; padding:1rem; border-radius:8px; font-weight:bold; margin-top:1rem; cursor:pointer;" onclick="alert('Order placed!')">Checkout</button>
+            <div class="summary-total"><span data-i18n="total_label">Total:</span><span id="total-price">$0</span></div>
+            <button style="width:100%; background:var(--primary); color:white; border:none; padding:1rem; border-radius:8px; font-weight:bold; margin-top:1rem; cursor:pointer;" data-i18n="checkout_btn" onclick="alert('Order placed!')">Checkout</button>
         </div>
     </div>
 </div>
 
 <div class="back-container">
-    <a href="index.html" class="back-btn">← Return to Home Hub</a>
+    <a href="index.html" class="back-btn" data-i18n="back_btn">← Return to Home Hub</a>
 </div>
 
 <script>
+    const translations = {
+        en: {
+            geo_detecting: "📍 Detecting your location...",
+            header_title: "Home Automation Guide",
+            header_desc: "Personalized for your region.",
+            breadcrumb_home: "Home Hub",
+            breadcrumb_current: "Automation Guide",
+            nav_overview: "Automation Overview",
+            nav_details: "FAQ, Blog & Feedback",
+            builder_title: "🤖 Custom Setup Builder",
+            banner_ee_title: "🇷🇺 Eastern Europe Exclusive",
+            banner_ee_desc: "We detected you are from Eastern Europe. We recommend our Xiaomi / Huawei devices. Prices are in local currency.",
+            banner_asia_title: "🇨🇳 Asia Pacific Exclusive",
+            banner_asia_desc: "For our Asian users, we offer special bundles including the Tuya Smart ecosystem.",
+            banner_na_title: "🇺🇸 North America Exclusive",
+            banner_na_desc: "For North America, we recommend Apple HomeKit and Amazon Alexa compatible devices.",
+            banner_default_title: "🌍 Global Welcome",
+            banner_default_desc: "Welcome to our store! We ship globally and support all major ecosystems.",
+            prod_cam: "AI Security Camera",
+            prod_lock: "Smart Lock",
+            summary_title: "Live Quote Summary",
+            summary_empty: "No devices selected yet.",
+            total_label: "Total:",
+            checkout_btn: "Checkout",
+            back_btn: "← Return to Home Hub"
+        },
+        ru: {
+            geo_detecting: "📍 Определение местоположения...",
+            header_title: "Руководство по автоматизации",
+            header_desc: "Персонализировано для вашего региона.",
+            breadcrumb_home: "Главная",
+            breadcrumb_current: "Автоматизация",
+            nav_overview: "Обзор автоматизации",
+            nav_details: "FAQ, Блог и Отзывы",
+            builder_title: "🤖 Конструктор системы",
+            banner_ee_title: "🇷🇺 Эксклюзив для Восточной Европы",
+            banner_ee_desc: "Мы определили, что вы из Восточной Европы. Рекомендуем устройства Xiaomi / Huawei. Цены в местной валюте.",
+            banner_asia_title: "🇨🇳 Азиатско-Тихоокеанский регион",
+            banner_asia_desc: "Для азиатских пользователей мы предлагаем экосистему Tuya Smart.",
+            banner_na_title: "🇺🇸 Эксклюзив для Северной Америки",
+            banner_na_desc: "Для Северной Америки мы рекомендуем устройства с поддержкой Apple HomeKit и Alexa.",
+            banner_default_title: "🌍 Глобальное приветствие",
+            banner_default_desc: "Добро пожаловать! Мы осуществляем доставку по всему миру.",
+            prod_cam: "ИИ Камера",
+            prod_lock: "Умный замок",
+            summary_title: "Сводка заказа",
+            summary_empty: "Устройства не выбраны.",
+            total_label: "Итого:",
+            checkout_btn: "Оформить заказ",
+            back_btn: "← На главную"
+        },
+        zh: {
+            geo_detecting: "📍 正在检测您的位置...",
+            header_title: "家庭自动化指南",
+            header_desc: "为您的地区提供个性化内容。",
+            breadcrumb_home: "主页",
+            breadcrumb_current: "自动化指南",
+            nav_overview: "自动化概览",
+            nav_details: "FAQ、博客与反馈",
+            builder_title: "🤖 自定义套餐定制器",
+            banner_ee_title: "🇷🇺 东欧区专属",
+            banner_ee_desc: "检测到您位于东欧。我们推荐小米/华为兼容设备。价格已转换为当地货币。",
+            banner_asia_title: "🇨🇳 亚太区专属",
+            banner_asia_desc: "为亚洲用户提供包含涂鸦智能生态系统的专属优惠。",
+            banner_na_title: "🇺🇸 北美区专属",
+            banner_na_desc: "为北美用户推荐兼容 Apple HomeKit 和 Amazon Alexa 的设备。",
+            banner_default_title: "🌍 全球欢迎",
+            banner_default_desc: "欢迎光临！我们支持全球发货，并支持所有主流生态系统。",
+            prod_cam: "AI 安防摄像头",
+            prod_lock: "智能门锁",
+            summary_title: "实时报价汇总",
+            summary_empty: "尚未选择设备。",
+            total_label: "总计：",
+            checkout_btn: "去结账",
+            back_btn: "← 返回主页"
+        }
+    };
+
     const REGION_MAPPING = { 'BY': 'ee', 'RU': 'ee', 'UA': 'ee', 'KZ': 'ee', 'CN': 'asia', 'SG': 'asia', 'JP': 'asia', 'US': 'na', 'CA': 'na' };
     const CURRENCY_CONFIG = { 'ee': { symbol: '₽', rate: 90 }, 'asia': { symbol: '¥', rate: 7.2 }, 'na': { symbol: '$', rate: 1.0 }, 'default': { symbol: '$', rate: 1.0 } };
     let currentRegion = 'default';
     let currentCurrency = CURRENCY_CONFIG['default'];
+    let currentLang = 'en';
 
-    // 带有超时和容灾的 IP 获取逻辑
+    function changeLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) {
+                el.innerText = translations[lang][key];
+            }
+        });
+        localStorage.setItem('preferred_lang', lang);
+        document.getElementById('langSwitcher').value = lang;
+        updateCart(); 
+    }
+
     async function fetchGeoIP() {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2000); // 2秒超时
-
+        const timeoutId = setTimeout(() => controller.abort(), 2000);
         try {
-            // 尝试 API 1
             const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
             clearTimeout(timeoutId);
             if (res.ok) return await res.json();
-            throw new Error('API 1 failed');
+            throw new Error('API failed');
         } catch (e) {
-            console.warn('API 1 failed, trying API 2...');
-            // 尝试 API 2 (ipwho.is)
             try {
                 const res = await fetch('https://ipwho.is/', { signal: controller.signal });
                 clearTimeout(timeoutId);
-                if (res.ok) {
-                    const data = await res.json();
-                    if(data.success) return { country_code: data.country_code, country_name: data.country };
-                }
-                throw new Error('API 2 failed');
-            } catch (e2) {
-                clearTimeout(timeoutId);
-                throw new Error('All APIs failed');
-            }
+                if (res.ok) return await res.json();
+                throw new Error('API failed');
+            } catch (e2) { clearTimeout(timeoutId); throw new Error('All failed'); }
         }
     }
 
-    async function detectUserRegion() {
+    async function initApp() {
+        let savedLang = localStorage.getItem('preferred_lang');
         try {
             const data = await fetchGeoIP();
-            const countryCode = data.country_code; 
+            const countryCode = data.country_code || data.country_code;
+            const countryName = data.country_name || data.country;
             
-            document.getElementById('geo-bar').innerHTML = `📍 Detected: ${data.country_name} (${countryCode}) | Local pricing applied.`;
-            document.getElementById('geo-bar').style.color = '#60a5fa';
-
+            if (!savedLang) {
+                if (['BY', 'RU', 'UA', 'KZ'].includes(countryCode)) savedLang = 'ru';
+                else if (['CN', 'SG', 'TW', 'HK'].includes(countryCode)) savedLang = 'zh';
+                else savedLang = 'en';
+            }
+            
             if (REGION_MAPPING[countryCode]) { currentRegion = REGION_MAPPING[countryCode]; } 
             else { currentRegion = 'default'; }
             
-            currentCurrency = CURRENCY_CONFIG[currentRegion];
-            applyGeoPersonalization();
-            
-        } catch (error) {
-            console.error("Geo-IP Error:", error);
-            document.getElementById('geo-bar').innerText = "⚠️ Location detection failed or timed out. Showing default USD prices.";
-            currentRegion = 'default';
-            currentCurrency = CURRENCY_CONFIG['default'];
-            applyGeoPersonalization();
+            document.getElementById('geo-bar').innerText = `📍 Location: ${countryName} (${countryCode})`;
+            document.getElementById('geo-bar').style.color = '#60a5fa';
+        } catch (e) {
+            if (!savedLang) savedLang = 'en';
+            document.getElementById('geo-bar').innerText = "⚠️ Geo-IP failed. Default language loaded.";
         }
+
+        currentCurrency = CURRENCY_CONFIG[currentRegion];
+        changeLanguage(savedLang);
+        applyGeoPersonalization();
     }
 
     function applyGeoPersonalization() {
@@ -178,7 +273,7 @@
         updateCart();
     }
 
-    const db = { cam: {p:150, q:0, n:'AI Camera'}, lock: {p:200, q:0, n:'Smart Lock'} };
+    const db = { cam: {p:150, q:0}, lock: {p:200, q:0} };
     function updateQty(id, change) {
         if(db[id].q + change < 0 || db[id].q + change > 10) return;
         db[id].q += change;
@@ -192,17 +287,17 @@
             if(db[k].q > 0) { 
                 totalUSD += db[k].q * db[k].p; 
                 let localPrice = Math.round(db[k].q * db[k].p * currentCurrency.rate);
+                let prodName = k === 'cam' ? translations[currentLang].prod_cam : translations[currentLang].prod_lock;
                 html += `<div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;border-bottom:1px dashed #eee;padding-bottom:5px;">
-                            <span>${db[k].n} (x${db[k].q})</span><span>${currentCurrency.symbol}${localPrice}</span></div>`; 
+                            <span>${prodName} (x${db[k].q})</span><span>${currentCurrency.symbol}${localPrice}</span></div>`; 
             } 
         }
         let finalTotal = Math.round(totalUSD * currentCurrency.rate);
-        document.getElementById('summary-list').innerHTML = html || '<p style="color:#94a3b8; font-style:italic;">No devices selected yet.</p>';
+        document.getElementById('summary-list').innerHTML = html || `<p style="color:#94a3b8; font-style:italic;" data-i18n="summary_empty">${translations[currentLang].summary_empty}</p>`;
         document.getElementById('total-price').innerText = `${currentCurrency.symbol}${finalTotal}`;
     }
 
-    // 页面一加载就执行
-    window.onload = detectUserRegion;
+    window.onload = initApp;
 </script>
 </body>
 </html>

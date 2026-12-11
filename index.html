@@ -8,9 +8,13 @@
         :root { --primary: #2563eb; --dark: #0f172a; --text: #334155; --bg: #f8fafc; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.7; }
-        header { background: linear-gradient(135deg, #1e1b4b, #2563eb); color: white; padding: 5rem 2rem 4rem; text-align: center; }
+        header { background: linear-gradient(135deg, #1e1b4b, #2563eb); color: white; padding: 5rem 2rem 4rem; text-align: center; position: relative; }
         header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; color: #ffffff; }
         header p { font-size: 1.2rem; color: #e2e8f0; max-width: 600px; margin: 0 auto; }
+        
+        /* 语言切换器样式 */
+        .lang-selector { position: absolute; top: 1.5rem; right: 2rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); padding: 0.5rem 1rem; border-radius: 8px; color: white; cursor: pointer; font-weight: 600; outline: none; }
+        .lang-selector option { color: var(--dark); background: white; }
         
         .geo-bar { background: #0f172a; color: #10b981; text-align: center; padding: 0.5rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; }
         
@@ -35,55 +39,135 @@
     </style>
 </head>
 <body>
-<div class="geo-bar" id="geo-bar">
-    📍 Detecting your location...
-</div>
+<div class="geo-bar" id="geo-bar" data-i18n="geo_detecting">📍 Detecting your location...</div>
 
 <header>
-    <h1>Master Your Smart Home</h1>
-    <p>Whether you want to secure your property or automate your daily routines, we have the ultimate guides for you.</p>
+    <!-- 语言选择器 -->
+    <select class="lang-selector" id="langSwitcher" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="zh">中文</option>
+    </select>
+
+    <h1 data-i18n="hero_title">Master Your Smart Home</h1>
+    <p data-i18n="hero_desc">Whether you want to secure your property or automate your daily routines, we have the ultimate guides for you.</p>
 </header>
 
 <div class="container">
     <div class="silo-grid">
         <div class="card">
-            <h2>🛡️ Smart Security</h2>
-            <p>Protecting your home is the first step. Explore our macro-level guides on how to choose the <strong>best smart home security system</strong>.</p>
-            <a href="method.html" class="btn">Explore Security Hub →</a>
+            <h2 data-i18n="silo1_title">🛡️ Smart Security</h2>
+            <p data-i18n="silo1_desc">Protecting your home is the first step. Explore our macro-level guides on how to choose the best smart home security system.</p>
+            <a href="method.html" class="btn" data-i18n="silo1_btn">Explore Security Hub →</a>
         </div>
         
         <div class="card" style="border-top-color: #8b5cf6;">
-            <h2>🤖 Home Automation</h2>
-            <p>Ready to make your home smarter? Dive into our <strong>smart home devices for beginners</strong> guides. Use our AI package builder.</p>
-            <a href="simulator.html" class="btn" style="background: #8b5cf6;">Explore Automation Hub →</a>
+            <h2 data-i18n="silo2_title">🤖 Home Automation</h2>
+            <p data-i18n="silo2_desc">Ready to make your home smarter? Dive into our smart home devices for beginners guides. Use our AI package builder.</p>
+            <a href="simulator.html" class="btn" style="background: #8b5cf6;" data-i18n="silo2_btn">Explore Automation Hub →</a>
         </div>
     </div>
 
     <div class="about-section">
-        <h2>Why Choose Our Guides?</h2>
-        <p>Navigating the smart home market can be overwhelming. We simplify the process by breaking down complex topics into easy-to-understand guides, ensuring you make informed decisions.</p>
+        <h2 data-i18n="why_title">Why Choose Our Guides?</h2>
+        <p data-i18n="why_desc">Navigating the smart home market can be overwhelming. We simplify the process by breaking down complex topics into easy-to-understand guides.</p>
         
         <div class="features-row">
             <div class="feature-item">
                 <div class="feature-icon">🌍</div>
-                <h4>Geo-Personalized</h4>
-                <p style="font-size: 0.9rem;">We automatically adapt our recommendations based on your global region.</p>
+                <h4 data-i18n="feature1_title">Geo-Personalized</h4>
+                <p data-i18n="feature1_desc" style="font-size: 0.9rem;">We automatically adapt our recommendations based on your global region.</p>
             </div>
             <div class="feature-item">
                 <div class="feature-icon">🤝</div>
-                <h4>Ecosystem Focus</h4>
-                <p style="font-size: 0.9rem;">We help you integrate devices seamlessly into your existing ecosystem.</p>
+                <h4 data-i18n="feature2_title">Ecosystem Focus</h4>
+                <p data-i18n="feature2_desc" style="font-size: 0.9rem;">We help you integrate devices seamlessly into your existing ecosystem.</p>
             </div>
             <div class="feature-item">
                 <div class="feature-icon">💰</div>
-                <h4>Budget Friendly</h4>
-                <p style="font-size: 0.9rem;">Find the best devices without overspending on unnecessary hardware.</p>
+                <h4 data-i18n="feature3_title">Budget Friendly</h4>
+                <p data-i18n="feature3_desc" style="font-size: 0.9rem;">Find the best devices without overspending on unnecessary hardware.</p>
             </div>
         </div>
     </div>
 </div>
 
 <script>
+    // 1. 定义语言字典 (包含英文、俄文、中文)
+    const translations = {
+        en: {
+            geo_detecting: "📍 Detecting your location...",
+            hero_title: "Master Your Smart Home",
+            hero_desc: "Whether you want to secure your property or automate your daily routines, we have the ultimate guides for you.",
+            silo1_title: "🛡️ Smart Security",
+            silo1_desc: "Protecting your home is the first step. Explore our macro-level guides on how to choose the best smart home security system.",
+            silo1_btn: "Explore Security Hub →",
+            silo2_title: "🤖 Home Automation",
+            silo2_desc: "Ready to make your home smarter? Dive into our smart home devices for beginners guides. Use our AI package builder.",
+            silo2_btn: "Explore Automation Hub →",
+            why_title: "Why Choose Our Guides?",
+            why_desc: "Navigating the smart home market can be overwhelming. We simplify the process by breaking down complex topics into easy-to-understand guides.",
+            feature1_title: "Geo-Personalized",
+            feature1_desc: "We automatically adapt our recommendations based on your global region.",
+            feature2_title: "Ecosystem Focus",
+            feature2_desc: "We help you integrate devices seamlessly into your existing ecosystem.",
+            feature3_title: "Budget Friendly",
+            feature3_desc: "Find the best devices without overspending on unnecessary hardware."
+        },
+        ru: {
+            geo_detecting: "📍 Определение вашего местоположения...",
+            hero_title: "Управляйте своим умным домом",
+            hero_desc: "Хотите защитить свой дом или автоматизировать рутину? У нас есть лучшие руководства для вас.",
+            silo1_title: "🛡️ Умная безопасность",
+            silo1_desc: "Защита дома — это первый шаг. Изучите наши руководства по выбору лучшей системы безопасности.",
+            silo1_btn: "Перейти в раздел безопасности →",
+            silo2_title: "🤖 Автоматизация дома",
+            silo2_desc: "Готовы сделать дом умнее? Изучите наши руководства по устройствам для начинающих.",
+            silo2_btn: "Перейти к автоматизации →",
+            why_title: "Почему наши руководства?",
+            why_desc: "Рынок умного дома может сбивать с толку. Мы упрощаем процесс, разбивая сложные темы на понятные инструкции.",
+            feature1_title: "Гео-персонализация",
+            feature1_desc: "Мы автоматически адаптируем наши рекомендации в зависимости от вашего региона.",
+            feature2_title: "Фокус на экосистему",
+            feature2_desc: "Мы помогаем легко интегрировать устройства в вашу существующую экосистему.",
+            feature3_title: "Экономия бюджета",
+            feature3_desc: "Найдите лучшие устройства, не переплачивая за ненужное оборудование."
+        },
+        zh: {
+            geo_detecting: "📍 正在检测您的位置...",
+            hero_title: "掌控您的智能家居",
+            hero_desc: "无论您是想保护财产还是实现日常自动化，我们都为您准备了终极指南。",
+            silo1_title: "🛡️ 智能安防",
+            silo1_desc: "保护家庭是第一步。探索我们的宏观指南，了解如何选择最佳的智能家居安防系统。",
+            silo1_btn: "探索安防中心 →",
+            silo2_title: "🤖 家庭自动化",
+            silo2_desc: "准备好让家变得更智能了吗？深入了解适合新手的智能家居设备，使用我们的 AI 套餐定制器。",
+            silo2_btn: "探索自动化中心 →",
+            why_title: "为什么选择我们的指南？",
+            why_desc: "智能家居市场令人眼花缭乱。我们通过将复杂的主题分解为易于理解的指南来简化流程。",
+            feature1_title: "地理位置个性化",
+            feature1_desc: "我们会根据您的全球区域自动调整推荐内容。",
+            feature2_title: "生态系统聚焦",
+            feature2_desc: "我们帮助您将设备无缝集成到现有的生态系统中。",
+            feature3_title: "高性价比",
+            feature3_desc: "找到最好的设备，无需在不必要的硬件上超支。"
+        }
+    };
+
+    // 2. 核心切换语言函数
+    function changeLanguage(lang) {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) {
+                el.innerText = translations[lang][key];
+            }
+        });
+        // 保存用户偏好
+        localStorage.setItem('preferred_lang', lang);
+        document.getElementById('langSwitcher').value = lang;
+    }
+
+    // 3. Geo-IP 与 语言自动匹配
     async function fetchGeoIP() {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 2000);
@@ -91,34 +175,45 @@
             const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
             clearTimeout(timeoutId);
             if (res.ok) return await res.json();
-            throw new Error('API 1 failed');
+            throw new Error('API failed');
         } catch (e) {
             try {
                 const res = await fetch('https://ipwho.is/', { signal: controller.signal });
                 clearTimeout(timeoutId);
-                if (res.ok) {
-                    const data = await res.json();
-                    if(data.success) return { country_code: data.country_code, country_name: data.country };
-                }
-                throw new Error('API 2 failed');
-            } catch (e2) {
-                clearTimeout(timeoutId);
-                throw new Error('All APIs failed');
-            }
+                if (res.ok) return await res.json();
+                throw new Error('API failed');
+            } catch (e2) { clearTimeout(timeoutId); throw new Error('All failed'); }
         }
     }
 
-    async function initGeoIP() {
+    async function initApp() {
+        // 优先读取本地存储的语言设置
+        let savedLang = localStorage.getItem('preferred_lang');
+        
         try {
             const data = await fetchGeoIP();
-            const bar = document.getElementById('geo-bar');
-            bar.innerHTML = `📍 Your Location: ${data.country_name} (${data.country_code}) | Shipping & Currency adapted for you.`;
-            bar.style.color = '#60a5fa';
+            const countryCode = data.country_code || data.country_code;
+            const countryName = data.country_name || data.country;
+            
+            // 如果用户之前没手动选过语言，根据 IP 自动判断
+            if (!savedLang) {
+                if (['BY', 'RU', 'UA', 'KZ'].includes(countryCode)) savedLang = 'ru';
+                else if (['CN', 'SG', 'TW', 'HK'].includes(countryCode)) savedLang = 'zh';
+                else savedLang = 'en';
+            }
+            document.getElementById('geo-bar').innerText = `📍 Location: ${countryName} (${countryCode}) | Language optimized.`;
+            document.getElementById('geo-bar').style.color = '#60a5fa';
+
         } catch (e) {
-            document.getElementById('geo-bar').innerText = "⚠️ Location detection failed. Showing default global site.";
+            if (!savedLang) savedLang = 'en'; // 默认英文
+            document.getElementById('geo-bar').innerText = "⚠️ Geo-IP failed. Default language loaded.";
         }
+
+        // 应用语言
+        changeLanguage(savedLang);
     }
-    window.onload = initGeoIP;
+
+    window.onload = initApp;
 </script>
 </body>
 </html>

@@ -98,68 +98,39 @@
 </div>
 
 <script>
-    // 1. 定义语言字典
     const translations = {
         en: {
             geo_detecting: "📍 Detecting your location...",
-            hero_title: "Master Your Smart Home",
-            hero_desc: "Whether you want to secure your property or automate your daily routines, we have the ultimate guides for you.",
-            silo1_title: "🛡️ Smart Security",
-            silo1_desc: "Protecting your home is the first step. Explore our macro-level guides on how to choose the best smart home security system.",
-            silo1_btn: "Explore Security Hub →",
-            silo2_title: "🤖 Home Automation",
-            silo2_desc: "Ready to make your home smarter? Dive into our smart home devices for beginners guides. Use our AI package builder.",
-            silo2_btn: "Explore Automation Hub →",
-            why_title: "Why Choose Our Guides?",
-            why_desc: "Navigating the smart home market can be overwhelming. We simplify the process by breaking down complex topics into easy-to-understand guides.",
-            feature1_title: "Geo-Personalized",
-            feature1_desc: "We automatically adapt our recommendations based on your global region.",
-            feature2_title: "Ecosystem Focus",
-            feature2_desc: "We help you integrate devices seamlessly into your existing ecosystem.",
-            feature3_title: "Budget Friendly",
-            feature3_desc: "Find the best devices without overspending on unnecessary hardware."
+            hero_title: "Master Your Smart Home", hero_desc: "Whether you want to secure your property or automate your daily routines, we have the ultimate guides for you.",
+            silo1_title: "🛡️ Smart Security", silo1_desc: "Protecting your home is the first step. Explore our macro-level guides on how to choose the best smart home security system.", silo1_btn: "Explore Security Hub →",
+            silo2_title: "🤖 Home Automation", silo2_desc: "Ready to make your home smarter? Dive into our smart home devices for beginners guides. Use our AI package builder.", silo2_btn: "Explore Automation Hub →",
+            why_title: "Why Choose Our Guides?", why_desc: "Navigating the smart home market can be overwhelming. We simplify the process by breaking down complex topics into easy-to-understand guides.",
+            feature1_title: "Geo-Personalized", feature1_desc: "We automatically adapt our recommendations based on your global region.",
+            feature2_title: "Ecosystem Focus", feature2_desc: "We help you integrate devices seamlessly into your existing ecosystem.",
+            feature3_title: "Budget Friendly", feature3_desc: "Find the best devices without overspending on unnecessary hardware."
         },
         ru: {
             geo_detecting: "📍 Определение вашего местоположения...",
-            hero_title: "Управляйте своим умным домом",
-            hero_desc: "Хотите защитить свой дом или автоматизировать рутину? У нас есть лучшие руководства для вас.",
-            silo1_title: "🛡️ Умная безопасность",
-            silo1_desc: "Защита дома — это первый шаг. Изучите наши руководства по выбору лучшей системы безопасности.",
-            silo1_btn: "Перейти в раздел безопасности →",
-            silo2_title: "🤖 Автоматизация дома",
-            silo2_desc: "Готовы сделать дом умнее? Изучите наши руководства по устройствам для начинающих.",
-            silo2_btn: "Перейти к автоматизации →",
-            why_title: "Почему наши руководства?",
-            why_desc: "Рынок умного дома может сбивать с толку. Мы упрощаем процесс, разбивая сложные темы на понятные инструкции.",
-            feature1_title: "Гео-персонализация",
-            feature1_desc: "Мы автоматически адаптируем наши рекомендации в зависимости от вашего региона.",
-            feature2_title: "Фокус на экосистему",
-            feature2_desc: "Мы помогаем легко интегрировать устройства в вашу существующую экосистему.",
-            feature3_title: "Экономия бюджета",
-            feature3_desc: "Найдите лучшие устройства, не переплачивая за ненужное оборудование."
+            hero_title: "Управляйте своим умным домом", hero_desc: "Хотите защитить свой дом или автоматизировать рутину? У нас есть лучшие руководства для вас.",
+            silo1_title: "🛡️ Умная безопасность", silo1_desc: "Защита дома — это первый шаг. Изучите наши руководства по выбору лучшей системы безопасности.", silo1_btn: "Перейти в раздел безопасности →",
+            silo2_title: "🤖 Автоматизация дома", silo2_desc: "Готовы сделать дом умнее? Изучите наши руководства по устройствам для начинающих.", silo2_btn: "Перейти к автоматизации →",
+            why_title: "Почему наши руководства?", why_desc: "Рынок умного дома может сбивать с толку. Мы упрощаем процесс, разбивая сложные темы на понятные инструкции.",
+            feature1_title: "Гео-персонализация", feature1_desc: "Мы автоматически адаптируем наши рекомендации в зависимости от вашего региона.",
+            feature2_title: "Фокус на экосистему", feature2_desc: "Мы помогаем легко интегрировать устройства в вашу существующую экосистему.",
+            feature3_title: "Экономия бюджета", feature3_desc: "Найдите лучшие устройства, не переплачивая за ненужное оборудование."
         },
         zh: {
             geo_detecting: "📍 正在检测您的位置...",
-            hero_title: "掌控您的智能家居",
-            hero_desc: "无论您是想保护财产还是实现日常自动化，我们都为您准备了终极指南。",
-            silo1_title: "🛡️ 智能安防",
-            silo1_desc: "保护家庭是第一步。探索我们的宏观指南，了解如何选择最佳的智能家居安防系统。",
-            silo1_btn: "探索安防中心 →",
-            silo2_title: "🤖 家庭自动化",
-            silo2_desc: "准备好让家变得更智能了吗？深入了解适合新手的智能家居设备，使用我们的 AI 套餐定制器。",
-            silo2_btn: "探索自动化中心 →",
-            why_title: "为什么选择我们的指南？",
-            why_desc: "智能家居市场令人眼花缭乱。我们通过将复杂的主题分解为易于理解的指南来简化流程。",
-            feature1_title: "地理位置个性化",
-            feature1_desc: "我们会根据您的全球区域自动调整推荐内容。",
-            feature2_title: "生态系统聚焦",
-            feature2_desc: "我们帮助您将设备无缝集成到现有的生态系统中。",
-            feature3_title: "高性价比",
-            feature3_desc: "找到最好的设备，无需在不必要的硬件上超支。"
+            hero_title: "掌控您的智能家居", hero_desc: "无论您是想保护财产还是实现日常自动化，我们都为您准备了终极指南。",
+            silo1_title: "🛡️ 智能安防", silo1_desc: "保护家庭是第一步。探索我们的宏观指南，了解如何选择最佳的智能家居安防系统。", silo1_btn: "探索安防中心 →",
+            silo2_title: "🤖 家庭自动化", silo2_desc: "准备好让家变得更智能了吗？深入了解适合新手的智能家居设备，使用我们的 AI 套餐定制器。", silo2_btn: "探索自动化中心 →",
+            why_title: "为什么选择我们的指南？", why_desc: "智能家居市场令人眼花缭乱。我们通过将复杂的主题分解为易于理解的指南来简化流程。",
+            feature1_title: "地理位置个性化", feature1_desc: "我们会根据您的全球区域自动调整推荐内容。",
+            feature2_title: "生态系统聚焦", feature2_desc: "我们帮助您将设备无缝集成到现有的生态系统中。",
+            feature3_title: "高性价比", feature3_desc: "找到最好的设备，无需在不必要的硬件上超支。"
         }
     };
 
-    // 2. 切换语言函数
     function changeLanguage(lang) {
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -171,54 +142,56 @@
         document.getElementById('langSwitcher').value = lang;
     }
 
-    // 3. 强制定位与容灾引擎
     async function initGeoIP() {
         const bar = document.getElementById('geo-bar');
         let savedLang = localStorage.getItem('preferred_lang');
-        
-        // 如果用户之前手动选过语言，直接使用，不再去请求 IP
-        if (savedLang) {
-            bar.innerHTML = `📍 ${translations[savedLang].geo_detecting.replace('...', '')} (Cached)`;
-            bar.style.color = '#60a5fa';
+        const userLang = navigator.language || navigator.userLanguage;
+
+        // 如果没有保存过语言，先根据系统语言立刻渲染页面（不等待网络）
+        if (!savedLang) {
+            if (userLang.startsWith('zh')) savedLang = 'zh';
+            else if (userLang.startsWith('ru')) savedLang = 'ru';
+            else savedLang = 'en';
             changeLanguage(savedLang);
-            return;
+        } else {
+            changeLanguage(savedLang);
         }
 
-        // 开始请求 IP (1.5秒超时限制)
+        // 开始尝试联网定位 (1.5秒超时)
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 1500); 
 
         try {
-            // 尝试第一顺位接口：ipinfo.io
             const res = await fetch('https://ipinfo.io/json', { signal: controller.signal });
             clearTimeout(timeoutId);
             const data = await res.json();
-            const code = data.country || 'US'; // 例如: 'BY', 'CN', 'RU'
+            const code = data.country || 'US';
             
             let lang = 'en';
             if (['BY', 'RU', 'UA', 'KZ'].includes(code)) lang = 'ru';
             else if (['CN', 'SG', 'TW', 'HK'].includes(code)) lang = 'zh';
             
-            bar.innerHTML = `📍 Your Location: ${data.country || 'Detected'} (${code}) | Shipping & Currency adapted.`;
+            // 成功获取 IP 定位
+            bar.innerHTML = `📍 Location: ${data.country || 'Detected'} (${code}) | Network IP detected.`;
             bar.style.color = '#60a5fa';
             changeLanguage(lang);
 
         } catch (e) {
-            // 接口被墙或超时的终极保底方案：读取设备系统语言
+            // === 终极保底：网络被墙，使用本地时区推断 ===
             clearTimeout(timeoutId);
-            const userLang = navigator.language || navigator.userLanguage; 
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
             
-            if (userLang.startsWith('zh')) {
-                bar.innerHTML = `📍 已自动识别您的系统语言为中文`;
+            if (timezone.includes('Minsk') || timezone.includes('Moscow')) {
+                bar.innerHTML = `📍 已自动识别时区：东欧 (${timezone})`;
+                changeLanguage('ru'); // 白俄罗斯/俄罗斯默认显示俄语
+            } else if (timezone.includes('Shanghai') || timezone.includes('Chongqing') || timezone.includes('Urumqi')) {
+                bar.innerHTML = `📍 已自动识别时区：亚洲 (${timezone})`;
                 changeLanguage('zh');
-            } else if (userLang.startsWith('ru')) {
-                bar.innerHTML = `📍 Системный язык: Русский`;
-                changeLanguage('ru');
             } else {
-                bar.innerHTML = `📍 System Language: English`;
+                bar.innerHTML = `📍 System Timezone: ${timezone}`;
                 changeLanguage('en');
             }
-            bar.style.color = '#fbbf24'; // 使用黄色提示为保底方案
+            bar.style.color = '#fbbf24'; // 黄色保底提示
         }
     }
 

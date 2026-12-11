@@ -12,7 +12,6 @@
         header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; color: #ffffff; }
         header p { font-size: 1.2rem; color: #e2e8f0; max-width: 600px; margin: 0 auto; }
         
-        /* Geo-IP 提示条 */
         .geo-bar { background: #0f172a; color: #10b981; text-align: center; padding: 0.5rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; }
         
         .container { max-width: 1100px; margin: -3rem auto 4rem; padding: 0 2rem; position: relative; z-index: 10; }
@@ -36,7 +35,6 @@
     </style>
 </head>
 <body>
-<!-- 顶部 IP 识别条 -->
 <div class="geo-bar" id="geo-bar">
     📍 Detecting your location...
 </div>
@@ -86,11 +84,33 @@
 </div>
 
 <script>
-    // Geo-IP 通用检测脚本
+    async function fetchGeoIP() {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2000);
+        try {
+            const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+            clearTimeout(timeoutId);
+            if (res.ok) return await res.json();
+            throw new Error('API 1 failed');
+        } catch (e) {
+            try {
+                const res = await fetch('https://ipwho.is/', { signal: controller.signal });
+                clearTimeout(timeoutId);
+                if (res.ok) {
+                    const data = await res.json();
+                    if(data.success) return { country_code: data.country_code, country_name: data.country };
+                }
+                throw new Error('API 2 failed');
+            } catch (e2) {
+                clearTimeout(timeoutId);
+                throw new Error('All APIs failed');
+            }
+        }
+    }
+
     async function initGeoIP() {
         try {
-            const res = await fetch('https://ipapi.co/json/');
-            const data = await res.json();
+            const data = await fetchGeoIP();
             const bar = document.getElementById('geo-bar');
             bar.innerHTML = `📍 Your Location: ${data.country_name} (${data.country_code}) | Shipping & Currency adapted for you.`;
             bar.style.color = '#60a5fa';

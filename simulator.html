@@ -26,7 +26,6 @@
         
         .section-card { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 5px solid var(--primary); margin-bottom: 2rem;}
         
-        /* 按地区定制的内容 (默认隐藏) */
         .region-content { display: none; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
         .region-content.active { display: block; animation: fadeIn 0.5s; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
@@ -67,22 +66,21 @@
         <div class="section-card">
             <h2>🤖 Custom Setup Builder</h2>
             
-            <!-- 根据地区动态显示的内容 -->
             <div class="region-content content-ee" id="region-ee">
                 <h3>🇷🇺 Eastern Europe Exclusive (BY/RU)</h3>
-                <p>We detected you are from Eastern Europe. We recommend our <strong>Xiaomi / Huawei compatible</strong> smart locks and cameras, highly popular in your region. Prices are converted to local currency.</p>
+                <p>We detected you are from Eastern Europe. We recommend our <strong>Xiaomi / Huawei compatible</strong> smart locks and cameras. Prices are converted to local currency.</p>
             </div>
             <div class="region-content content-asia" id="region-asia">
                 <h3>🇨🇳 Asia Pacific Exclusive (CN/SG)</h3>
-                <p>Welcome! For our Asian users, we offer special bundles including the <strong>Tuya Smart</strong> ecosystem and fast local shipping via AliExpress.</p>
+                <p>Welcome! For our Asian users, we offer special bundles including the <strong>Tuya Smart</strong> ecosystem and fast local shipping.</p>
             </div>
             <div class="region-content content-na" id="region-na">
                 <h3>🇺🇸 North America Exclusive (US/CA)</h3>
-                <p>Welcome! For North America, we highly recommend our <strong>Apple HomeKit</strong> and <strong>Amazon Alexa</strong> compatible devices for seamless integration.</p>
+                <p>Welcome! For North America, we highly recommend our <strong>Apple HomeKit</strong> and <strong>Amazon Alexa</strong> compatible devices.</p>
             </div>
             <div class="region-content content-default" id="region-default">
                 <h3>🌍 Global Welcome</h3>
-                <p>Welcome to our store! We ship globally and support all major ecosystems.</p>
+                <p>Welcome to our store! We ship globally and support all major ecosystems. (Location couldn't be detected or is outside our specific regions).</p>
             </div>
 
             <div class="product-item">
@@ -116,10 +114,38 @@
     let currentRegion = 'default';
     let currentCurrency = CURRENCY_CONFIG['default'];
 
+    // 带有超时和容灾的 IP 获取逻辑
+    async function fetchGeoIP() {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2000); // 2秒超时
+
+        try {
+            // 尝试 API 1
+            const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+            clearTimeout(timeoutId);
+            if (res.ok) return await res.json();
+            throw new Error('API 1 failed');
+        } catch (e) {
+            console.warn('API 1 failed, trying API 2...');
+            // 尝试 API 2 (ipwho.is)
+            try {
+                const res = await fetch('https://ipwho.is/', { signal: controller.signal });
+                clearTimeout(timeoutId);
+                if (res.ok) {
+                    const data = await res.json();
+                    if(data.success) return { country_code: data.country_code, country_name: data.country };
+                }
+                throw new Error('API 2 failed');
+            } catch (e2) {
+                clearTimeout(timeoutId);
+                throw new Error('All APIs failed');
+            }
+        }
+    }
+
     async function detectUserRegion() {
         try {
-            const response = await fetch('https://ipapi.co/json/');
-            const data = await response.json();
+            const data = await fetchGeoIP();
             const countryCode = data.country_code; 
             
             document.getElementById('geo-bar').innerHTML = `📍 Detected: ${data.country_name} (${countryCode}) | Local pricing applied.`;
@@ -127,10 +153,15 @@
 
             if (REGION_MAPPING[countryCode]) { currentRegion = REGION_MAPPING[countryCode]; } 
             else { currentRegion = 'default'; }
+            
             currentCurrency = CURRENCY_CONFIG[currentRegion];
             applyGeoPersonalization();
+            
         } catch (error) {
-            document.getElementById('geo-bar').innerText = "⚠️ Location detection failed. Showing default prices.";
+            console.error("Geo-IP Error:", error);
+            document.getElementById('geo-bar').innerText = "⚠️ Location detection failed or timed out. Showing default USD prices.";
+            currentRegion = 'default';
+            currentCurrency = CURRENCY_CONFIG['default'];
             applyGeoPersonalization();
         }
     }
@@ -170,6 +201,7 @@
         document.getElementById('total-price').innerText = `${currentCurrency.symbol}${finalTotal}`;
     }
 
+    // 页面一加载就执行
     window.onload = detectUserRegion;
 </script>
 </body>

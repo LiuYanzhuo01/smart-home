@@ -98,6 +98,7 @@
 </div>
 
 <script>
+    // 1. 语言字典
     const translations = {
         en: {
             geo_detecting: "📍 Detecting your location...",
@@ -131,6 +132,7 @@
         }
     };
 
+    // 2. 手动切换语言函数
     function changeLanguage(lang) {
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -142,22 +144,23 @@
         document.getElementById('langSwitcher').value = lang;
     }
 
-    async function initGeoIP() {
-        const bar = document.getElementById('geo-bar');
+    // 3. 核心控制逻辑：极速系统语言识别 + 时区/IP保底
+    async function initApp() {
+        const geoBar = document.getElementById('geo-bar');
         let savedLang = localStorage.getItem('preferred_lang');
-        const userLang = navigator.language || navigator.userLanguage;
+        
+        // 【第一步】立刻根据系统语言渲染页面（无需等网络）
+        let initialLang = 'en';
+        const userLang = navigator.language || navigator.userLanguage; 
+        if (userLang.startsWith('zh')) initialLang = 'zh';
+        else if (userLang.startsWith('ru')) initialLang = 'ru';
+        
+        // 如果用户之前手动选过，用用户的选择
+        if (savedLang) initialLang = savedLang; 
+        
+        changeLanguage(initialLang);
 
-        // 如果没有保存过语言，先根据系统语言立刻渲染页面（不等待网络）
-        if (!savedLang) {
-            if (userLang.startsWith('zh')) savedLang = 'zh';
-            else if (userLang.startsWith('ru')) savedLang = 'ru';
-            else savedLang = 'en';
-            changeLanguage(savedLang);
-        } else {
-            changeLanguage(savedLang);
-        }
-
-        // 开始尝试联网定位 (1.5秒超时)
+        // 【第二步】开始网络 IP 检测 (1.5秒超时)
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 1500); 
 
@@ -167,35 +170,37 @@
             const data = await res.json();
             const code = data.country || 'US';
             
-            let lang = 'en';
-            if (['BY', 'RU', 'UA', 'KZ'].includes(code)) lang = 'ru';
-            else if (['CN', 'SG', 'TW', 'HK'].includes(code)) lang = 'zh';
+            let detectedLang = 'en';
+            if (['BY', 'RU', 'UA', 'KZ'].includes(code)) detectedLang = 'ru';
+            else if (['CN', 'SG', 'TW', 'HK'].includes(code)) detectedLang = 'zh';
             
-            // 成功获取 IP 定位
-            bar.innerHTML = `📍 Location: ${data.country || 'Detected'} (${code}) | Network IP detected.`;
-            bar.style.color = '#60a5fa';
-            changeLanguage(lang);
+            // 网络定位成功
+            geoBar.innerHTML = `📍 Location: ${data.country || 'Detected'} (${code}) | Shipping & Currency adapted.`;
+            geoBar.style.color = '#60a5fa'; // 蓝色成功提示
+            
+            // 如果用户没手动选过语言，就应用检测到的语言
+            if (!savedLang) changeLanguage(detectedLang);
 
         } catch (e) {
-            // === 终极保底：网络被墙，使用本地时区推断 ===
+            // 【第三步】网络被墙，使用本地时区兜底
             clearTimeout(timeoutId);
             const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
             
-            if (timezone.includes('Minsk') || timezone.includes('Moscow')) {
-                bar.innerHTML = `📍 已自动识别时区：东欧 (${timezone})`;
-                changeLanguage('ru'); // 白俄罗斯/俄罗斯默认显示俄语
-            } else if (timezone.includes('Shanghai') || timezone.includes('Chongqing') || timezone.includes('Urumqi')) {
-                bar.innerHTML = `📍 已自动识别时区：亚洲 (${timezone})`;
-                changeLanguage('zh');
+            if (timezone.includes('Minsk') || timezone.includes('Moscow') || timezone.includes('Kiev')) {
+                geoBar.innerHTML = `📍 已自动识别时区：东欧 (${timezone}) | 采用本地化推荐`;
+                if (!savedLang) changeLanguage('ru');
+            } else if (timezone.includes('Shanghai') || timezone.includes('Chongqing') || timezone.includes('Urumqi') || timezone.includes('Hong_Kong')) {
+                geoBar.innerHTML = `📍 已自动识别时区：亚洲 (${timezone}) | 采用本地化推荐`;
+                if (!savedLang) changeLanguage('zh');
             } else {
-                bar.innerHTML = `📍 System Timezone: ${timezone}`;
-                changeLanguage('en');
+                geoBar.innerHTML = `📍 System Timezone: ${timezone} | Default settings applied.`;
+                if (!savedLang) changeLanguage('en');
             }
-            bar.style.color = '#fbbf24'; // 黄色保底提示
+            geoBar.style.color = '#fbbf24'; // 黄色保底提示
         }
     }
 
-    window.onload = initGeoIP;
+    window.onload = initApp;
 </script>
 </body>
 </html>

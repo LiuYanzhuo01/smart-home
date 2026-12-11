@@ -13,9 +13,11 @@
         header p { font-size: 1.2rem; color: #e2e8f0; max-width: 600px; margin: 0 auto; }
         
         /* 语言切换器样式 */
-        .lang-selector { position: absolute; top: 1.5rem; right: 2rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); padding: 0.5rem 1rem; border-radius: 8px; color: white; cursor: pointer; font-weight: 600; outline: none; }
+        .lang-selector { position: absolute; top: 1.5rem; right: 2rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); padding: 0.5rem 1rem; border-radius: 8px; color: white; cursor: pointer; font-weight: 600; outline: none; transition: 0.3s; }
+        .lang-selector:hover { background: rgba(255,255,255,0.2); }
         .lang-selector option { color: var(--dark); background: white; }
         
+        /* Geo-IP 提示条 */
         .geo-bar { background: #0f172a; color: #10b981; text-align: center; padding: 0.5rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; }
         
         .container { max-width: 1100px; margin: -3rem auto 4rem; padding: 0 2rem; position: relative; z-index: 10; }
@@ -39,10 +41,13 @@
     </style>
 </head>
 <body>
-<div class="geo-bar" id="geo-bar" data-i18n="geo_detecting">📍 Detecting your location...</div>
+<!-- 顶部 IP 识别条 -->
+<div class="geo-bar" id="geo-bar" data-i18n="geo_detecting">
+    📍 Detecting your location...
+</div>
 
 <header>
-    <!-- 语言选择器 -->
+    <!-- 语言切换器 -->
     <select class="lang-selector" id="langSwitcher" onchange="changeLanguage(this.value)">
         <option value="en">English</option>
         <option value="ru">Русский</option>
@@ -93,7 +98,7 @@
 </div>
 
 <script>
-    // 1. 定义语言字典 (包含英文、俄文、中文)
+    // 1. 定义语言字典
     const translations = {
         en: {
             geo_detecting: "📍 Detecting your location...",
@@ -149,12 +154,12 @@
             feature1_desc: "我们会根据您的全球区域自动调整推荐内容。",
             feature2_title: "生态系统聚焦",
             feature2_desc: "我们帮助您将设备无缝集成到现有的生态系统中。",
-            feature3_title: "预算友好",
+            feature3_title: "高性价比",
             feature3_desc: "找到最好的设备，无需在不必要的硬件上超支。"
         }
     };
 
-    // 2. 核心切换语言函数
+    // 2. 切换语言函数
     function changeLanguage(lang) {
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -166,79 +171,58 @@
         document.getElementById('langSwitcher').value = lang;
     }
 
-    // 3. 强力 Geo-IP 引擎（三层 API 容灾，保证成功）
-    async function fetchGeoIP() {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4000); // 给 4 秒时间
-        
-        // 接口 1：ipinfo.io (最稳)
-        try {
-            const res = await fetch('https://ipinfo.io/json', { signal: controller.signal });
-            const data = await res.json();
-            if (data.country && data.country !== 'undefined') {
-                clearTimeout(timeoutId);
-                return { code: data.country, name: data.country };
-            }
-        } catch (e) { console.warn('API 1 failed'); }
-
-        // 接口 2：ipapi.co
-        try {
-            const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
-            const data = await res.json();
-            if (data.country_code) {
-                clearTimeout(timeoutId);
-                return { code: data.country_code, name: data.country_name };
-            }
-        } catch (e) { console.warn('API 2 failed'); }
-
-        // 接口 3：ip-api.com
-        try {
-            const res = await fetch('http://ip-api.com/json', { signal: controller.signal });
-            const data = await res.json();
-            if (data.countryCode) {
-                clearTimeout(timeoutId);
-                return { code: data.countryCode, name: data.country };
-            }
-        } catch (e) { console.warn('API 3 failed'); }
-
-        clearTimeout(timeoutId);
-        throw new Error('All APIs failed');
-    }
-
-    async function initApp() {
+    // 3. 强制定位与容灾引擎
+    async function initGeoIP() {
+        const bar = document.getElementById('geo-bar');
         let savedLang = localStorage.getItem('preferred_lang');
-        const geoBar = document.getElementById('geo-bar');
         
-        try {
-            const geoData = await fetchGeoIP();
-            const code = geoData.code.toUpperCase();
-            
-            // 如果用户之前没手动选过语言，根据 IP 自动判断
-            if (!savedLang) {
-                if (['BY', 'RU', 'UA', 'KZ'].includes(code)) savedLang = 'ru';
-                else if (['CN', 'SG', 'TW', 'HK'].includes(code)) savedLang = 'zh';
-                else savedLang = 'en';
-            }
-            
-            // 成功显示定位（带国旗 emoji 效果更好）
-            let flag = code === 'BY' ? '🇧🇾' : code === 'RU' ? '🇷🇺' : code === 'CN' ? '🇨🇳' : code === 'US' ? '🇺🇸' : '📍';
-            geoBar.innerHTML = `${flag} Location: ${geoData.name} (${code}) | 已为您优化语言`;
-            geoBar.style.color = '#60a5fa';
-
-        } catch (e) {
-            // 全部失败时的兜底
-            if (!savedLang) savedLang = 'en';
-            geoBar.innerHTML = "⚠️ 无法获取定位 (IP定位被网络拦截)";
-            geoBar.style.color = '#fbbf24';
-            console.error("Geo-IP Error:", e);
+        // 如果用户之前手动选过语言，直接使用，不再去请求 IP
+        if (savedLang) {
+            bar.innerHTML = `📍 ${translations[savedLang].geo_detecting.replace('...', '')} (Cached)`;
+            bar.style.color = '#60a5fa';
+            changeLanguage(savedLang);
+            return;
         }
 
-        // 应用语言
-        changeLanguage(savedLang);
+        // 开始请求 IP (1.5秒超时限制)
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 1500); 
+
+        try {
+            // 尝试第一顺位接口：ipinfo.io
+            const res = await fetch('https://ipinfo.io/json', { signal: controller.signal });
+            clearTimeout(timeoutId);
+            const data = await res.json();
+            const code = data.country || 'US'; // 例如: 'BY', 'CN', 'RU'
+            
+            let lang = 'en';
+            if (['BY', 'RU', 'UA', 'KZ'].includes(code)) lang = 'ru';
+            else if (['CN', 'SG', 'TW', 'HK'].includes(code)) lang = 'zh';
+            
+            bar.innerHTML = `📍 Your Location: ${data.country || 'Detected'} (${code}) | Shipping & Currency adapted.`;
+            bar.style.color = '#60a5fa';
+            changeLanguage(lang);
+
+        } catch (e) {
+            // 接口被墙或超时的终极保底方案：读取设备系统语言
+            clearTimeout(timeoutId);
+            const userLang = navigator.language || navigator.userLanguage; 
+            
+            if (userLang.startsWith('zh')) {
+                bar.innerHTML = `📍 已自动识别您的系统语言为中文`;
+                changeLanguage('zh');
+            } else if (userLang.startsWith('ru')) {
+                bar.innerHTML = `📍 Системный язык: Русский`;
+                changeLanguage('ru');
+            } else {
+                bar.innerHTML = `📍 System Language: English`;
+                changeLanguage('en');
+            }
+            bar.style.color = '#fbbf24'; // 使用黄色提示为保底方案
+        }
     }
 
-    // 页面加载时执行
-    window.onload = initApp;
+    window.onload = initGeoIP;
 </script>
 </body>
 </html>

@@ -1,3 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Hub | Global Content Silos</title>
+    <style>
+        :root { --primary: #2563eb; --dark: #0f172a; --text: #334155; --bg: #f8fafc; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.7; }
+        header { background: linear-gradient(135deg, #1e1b4b, #2563eb); color: white; padding: 5rem 2rem 4rem; text-align: center; position: relative; }
+        header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; color: #ffffff; }
+        header p { font-size: 1.2rem; color: #e2e8f0; max-width: 600px; margin: 0 auto; }
+        
+        /* 语言切换器样式 */
+        .lang-selector { position: absolute; top: 1.5rem; right: 2rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); padding: 0.5rem 1rem; border-radius: 8px; color: white; cursor: pointer; font-weight: 600; outline: none; }
+        .lang-selector option { color: var(--dark); background: white; }
+        
+        .geo-bar { background: #0f172a; color: #10b981; text-align: center; padding: 0.5rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; }
+        
+        .container { max-width: 1100px; margin: -3rem auto 4rem; padding: 0 2rem; position: relative; z-index: 10; }
+        .silo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 4rem; }
+        @media (max-width: 768px) { .silo-grid { grid-template-columns: 1fr; } }
+        
+        .card { background: white; padding: 3rem 2.5rem; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s; border-top: 6px solid var(--primary); display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-8px); }
+        .card h2 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--dark); }
+        .card p { color: #64748b; margin-bottom: 2rem; flex: 1; }
+        .btn { display: block; background: var(--primary); color: white; padding: 1rem; text-decoration: none; border-radius: 8px; font-weight: 700; transition: background 0.3s; }
+        .btn:hover { background: #1e40af; }
+        
+        .about-section { background: white; padding: 4rem 2rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; }
+        .about-section h2 { font-size: 2rem; color: var(--dark); margin-bottom: 1.5rem; }
+        .about-section p { max-width: 800px; margin: 0 auto 2rem; color: #475569; font-size: 1.1rem; }
+        .features-row { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-top: 2rem; }
+        .feature-item { text-align: center; max-width: 250px; }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .feature-item h4 { font-size: 1.2rem; color: var(--dark); margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+<div class="geo-bar" id="geo-bar" data-i18n="geo_detecting">📍 Detecting your location...</div>
+
+<header>
+    <!-- 语言选择器 -->
+    <select class="lang-selector" id="langSwitcher" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="zh">中文</option>
+    </select>
+
+    <h1 data-i18n="hero_title">Master Your Smart Home</h1>
+    <p data-i18n="hero_desc">Whether you want to secure your property or automate your daily routines, we have the ultimate guides for you.</p>
+</header>
+
+<div class="container">
+    <div class="silo-grid">
+        <div class="card">
+            <h2 data-i18n="silo1_title">🛡️ Smart Security</h2>
+            <p data-i18n="silo1_desc">Protecting your home is the first step. Explore our macro-level guides on how to choose the best smart home security system.</p>
+            <a href="method.html" class="btn" data-i18n="silo1_btn">Explore Security Hub →</a>
+        </div>
+        
+        <div class="card" style="border-top-color: #8b5cf6;">
+            <h2 data-i18n="silo2_title">🤖 Home Automation</h2>
+            <p data-i18n="silo2_desc">Ready to make your home smarter? Dive into our smart home devices for beginners guides. Use our AI package builder.</p>
+            <a href="simulator.html" class="btn" style="background: #8b5cf6;" data-i18n="silo2_btn">Explore Automation Hub →</a>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h2 data-i18n="why_title">Why Choose Our Guides?</h2>
+        <p data-i18n="why_desc">Navigating the smart home market can be overwhelming. We simplify the process by breaking down complex topics into easy-to-understand guides.</p>
+        
+        <div class="features-row">
+            <div class="feature-item">
+                <div class="feature-icon">🌍</div>
+                <h4 data-i18n="feature1_title">Geo-Personalized</h4>
+                <p data-i18n="feature1_desc" style="font-size: 0.9rem;">We automatically adapt our recommendations based on your global region.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🤝</div>
+                <h4 data-i18n="feature2_title">Ecosystem Focus</h4>
+                <p data-i18n="feature2_desc" style="font-size: 0.9rem;">We help you integrate devices seamlessly into your existing ecosystem.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h4 data-i18n="feature3_title">Budget Friendly</h4>
+                <p data-i18n="feature3_desc" style="font-size: 0.9rem;">Find the best devices without overspending on unnecessary hardware.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     // 1. 定义语言字典 (包含英文、俄文、中文)
     const translations = {
@@ -146,3 +240,5 @@
     // 页面加载时执行
     window.onload = initApp;
 </script>
+</body>
+</html>

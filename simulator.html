@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Automation Guide | Smart Home Devices for Beginners</title>
+    <title>Automation Guide | Personalized Pricing</title>
     <style>
         :root { --primary: #8b5cf6; --primary-dark: #6d28d9; --dark: #0f172a; --text: #334155; --bg: #f8fafc; --success: #10b981; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.7; }
         header { background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: white; padding: 5rem 2rem 4rem; text-align: center; }
         header h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; color: #ffffff; }
+        
+        .geo-bar { background: #0f172a; color: #10b981; text-align: center; padding: 0.5rem; font-size: 0.9rem; font-weight: 600; }
         
         .breadcrumbs { max-width: 1000px; margin: 1.5rem auto 0; padding: 0 2rem; font-size: 0.95rem; color: #64748b; text-align: center; }
         .breadcrumbs a { color: var(--primary); text-decoration: none; font-weight: 600; }
@@ -23,31 +25,34 @@
         @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
         
         .section-card { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 5px solid var(--primary); margin-bottom: 2rem;}
-        .section-card h2 { font-size: 1.6rem; color: var(--dark); margin-bottom: 1rem; }
-        .desc-text { color: #64748b; margin-bottom: 1.5rem; }
         
+        /* 按地区定制的内容 (默认隐藏) */
+        .region-content { display: none; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .region-content.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .content-ee { background: #fef2f2; border-left: 5px solid #ef4444; }
+        .content-asia { background: #fffbeb; border-left: 5px solid #f59e0b; }
+        .content-na { background: #f0fdf4; border-left: 5px solid #10b981; }
+        .content-default { background: #f8fafc; border-left: 5px solid #64748b; }
+
         .product-item { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem; background: #f8fafc; border-radius: 10px; margin-bottom: 1rem; border: 1.5px solid #e2e8f0; }
-        .product-item.active { border-color: var(--primary); }
         .qty-controls { display: flex; align-items: center; gap: 12px; background: white; padding: 0.3rem; border-radius: 8px; border: 1px solid #e2e8f0; }
-        .q-btn { width: 32px; height: 32px; border: none; background: #f1f5f9; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1.1rem; }
-        .q-btn:hover { background: var(--primary); color: white; }
+        .q-btn { width: 32px; height: 32px; border: none; background: #f1f5f9; border-radius: 6px; cursor: pointer; font-weight: bold; }
         
         .summary-card { background: white; border-radius: 16px; padding: 2rem; border-top: 5px solid #8b5cf6; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: sticky; top: 100px; }
-        .summary-item { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 0.8rem; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.5rem;}
         .summary-total { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.4rem; border-top: 2px solid #e2e8f0; padding-top: 1rem; margin-top: 1rem; color: var(--primary-dark); }
-        
-        .child-links { margin-top: 2rem; padding: 1.5rem; background: #f3e8ff; border-left: 4px solid var(--primary); border-radius: 8px; }
-        .child-links a { display: block; margin-top: 0.8rem; color: var(--primary); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
         
         .back-container { max-width: 1100px; margin: 0 auto 4rem; padding: 0 2rem; text-align: center; }
         .back-btn { display: inline-block; background: #e2e8f0; color: var(--dark); padding: 1rem 2rem; border-radius: 8px; font-weight: bold; text-decoration: none; }
-        .back-btn:hover { background: #cbd5e1; }
     </style>
 </head>
 <body>
+<div class="geo-bar" id="geo-bar">📍 Detecting your location...</div>
+
 <header>
-    <h1>Home Automation Overview</h1>
-    <p>Build your custom smart home setup with our AI Package Builder.</p>
+    <h1>Home Automation Guide</h1>
+    <p>Personalized for your region.</p>
 </header>
 
 <div class="breadcrumbs"><a href="index.html">Home Hub</a> → Automation Guide</div>
@@ -60,22 +65,33 @@
 <div class="container">
     <div class="layout">
         <div class="section-card">
-            <h2>🤖 Build Your Dream Ecosystem</h2>
-            <p class="desc-text">Automation is about making your life easier. Whether you are looking for <strong>smart home devices for beginners</strong> or expanding an existing setup, it's important to start with a solid foundation.</p>
-            <p class="desc-text">Use our AI Package Builder below to estimate the cost of a basic starter kit. The system will automatically apply bundle discounts if you buy multiple items!</p>
+            <h2>🤖 Custom Setup Builder</h2>
             
-            <div class="product-item" id="item-cam">
-                <div><strong>AI Security Camera</strong><br><span style="color:var(--primary); font-weight:bold;">$150</span></div>
-                <div class="qty-controls"><button class="q-btn" onclick="updateQty('cam', -1)">-</button><span id="qty-cam" style="font-weight:bold; width:20px; text-align:center;">0</span><button class="q-btn" onclick="updateQty('cam', 1)">+</button></div>
+            <!-- 根据地区动态显示的内容 -->
+            <div class="region-content content-ee" id="region-ee">
+                <h3>🇷🇺 Eastern Europe Exclusive (BY/RU)</h3>
+                <p>We detected you are from Eastern Europe. We recommend our <strong>Xiaomi / Huawei compatible</strong> smart locks and cameras, highly popular in your region. Prices are converted to local currency.</p>
             </div>
-            <div class="product-item" id="item-lock">
-                <div><strong>Smart Lock</strong><br><span style="color:var(--primary); font-weight:bold;">$200</span></div>
-                <div class="qty-controls"><button class="q-btn" onclick="updateQty('lock', -1)">-</button><span id="qty-lock" style="font-weight:bold; width:20px; text-align:center;">0</span><button class="q-btn" onclick="updateQty('lock', 1)">+</button></div>
+            <div class="region-content content-asia" id="region-asia">
+                <h3>🇨🇳 Asia Pacific Exclusive (CN/SG)</h3>
+                <p>Welcome! For our Asian users, we offer special bundles including the <strong>Tuya Smart</strong> ecosystem and fast local shipping via AliExpress.</p>
+            </div>
+            <div class="region-content content-na" id="region-na">
+                <h3>🇺🇸 North America Exclusive (US/CA)</h3>
+                <p>Welcome! For North America, we highly recommend our <strong>Apple HomeKit</strong> and <strong>Amazon Alexa</strong> compatible devices for seamless integration.</p>
+            </div>
+            <div class="region-content content-default" id="region-default">
+                <h3>🌍 Global Welcome</h3>
+                <p>Welcome to our store! We ship globally and support all major ecosystems.</p>
             </div>
 
-            <div class="child-links">
-                <h3>Go Deeper into Automation (Level 2 & 3):</h3>
-                <a href="automation-details.html">→ Explore FAQs, Blog & Feedback</a>
+            <div class="product-item">
+                <div><strong>AI Security Camera</strong><br><span class="price-tag" data-usd="150" style="color:var(--primary); font-weight:bold;">$150</span></div>
+                <div class="qty-controls"><button class="q-btn" onclick="updateQty('cam', -1)">-</button><span id="qty-cam" style="font-weight:bold; width:20px; text-align:center;">0</span><button class="q-btn" onclick="updateQty('cam', 1)">+</button></div>
+            </div>
+            <div class="product-item">
+                <div><strong>Smart Lock</strong><br><span class="price-tag" data-usd="200" style="color:var(--primary); font-weight:bold;">$200</span></div>
+                <div class="qty-controls"><button class="q-btn" onclick="updateQty('lock', -1)">-</button><span id="qty-lock" style="font-weight:bold; width:20px; text-align:center;">0</span><button class="q-btn" onclick="updateQty('lock', 1)">+</button></div>
             </div>
         </div>
         
@@ -95,32 +111,66 @@
 </div>
 
 <script>
+    const REGION_MAPPING = { 'BY': 'ee', 'RU': 'ee', 'UA': 'ee', 'KZ': 'ee', 'CN': 'asia', 'SG': 'asia', 'JP': 'asia', 'US': 'na', 'CA': 'na' };
+    const CURRENCY_CONFIG = { 'ee': { symbol: '₽', rate: 90 }, 'asia': { symbol: '¥', rate: 7.2 }, 'na': { symbol: '$', rate: 1.0 }, 'default': { symbol: '$', rate: 1.0 } };
+    let currentRegion = 'default';
+    let currentCurrency = CURRENCY_CONFIG['default'];
+
+    async function detectUserRegion() {
+        try {
+            const response = await fetch('https://ipapi.co/json/');
+            const data = await response.json();
+            const countryCode = data.country_code; 
+            
+            document.getElementById('geo-bar').innerHTML = `📍 Detected: ${data.country_name} (${countryCode}) | Local pricing applied.`;
+            document.getElementById('geo-bar').style.color = '#60a5fa';
+
+            if (REGION_MAPPING[countryCode]) { currentRegion = REGION_MAPPING[countryCode]; } 
+            else { currentRegion = 'default'; }
+            currentCurrency = CURRENCY_CONFIG[currentRegion];
+            applyGeoPersonalization();
+        } catch (error) {
+            document.getElementById('geo-bar').innerText = "⚠️ Location detection failed. Showing default prices.";
+            applyGeoPersonalization();
+        }
+    }
+
+    function applyGeoPersonalization() {
+        document.querySelectorAll('.region-content').forEach(el => el.classList.remove('active'));
+        document.getElementById(`region-${currentRegion}`).classList.add('active');
+
+        document.querySelectorAll('.price-tag').forEach(el => {
+            const basePriceUSD = parseFloat(el.getAttribute('data-usd'));
+            const localPrice = Math.round(basePriceUSD * currentCurrency.rate);
+            el.innerText = `${currentCurrency.symbol}${localPrice}`;
+        });
+        updateCart();
+    }
+
     const db = { cam: {p:150, q:0, n:'AI Camera'}, lock: {p:200, q:0, n:'Smart Lock'} };
     function updateQty(id, change) {
         if(db[id].q + change < 0 || db[id].q + change > 10) return;
         db[id].q += change;
         document.getElementById('qty-'+id).innerText = db[id].q;
-        
-        if(db[id].q > 0) document.getElementById('item-'+id).classList.add('active');
-        else document.getElementById('item-'+id).classList.remove('active');
-        
-        let total = 0, items = 0, html = '';
+        updateCart();
+    }
+
+    function updateCart() {
+        let totalUSD = 0, html = '';
         for(let k in db) { 
             if(db[k].q > 0) { 
-                total += db[k].q * db[k].p; 
-                items += db[k].q;
-                html += `<div class="summary-item"><span>${db[k].n} (x${db[k].q})</span><span>$${db[k].q * db[k].p}</span></div>`; 
+                totalUSD += db[k].q * db[k].p; 
+                let localPrice = Math.round(db[k].q * db[k].p * currentCurrency.rate);
+                html += `<div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;border-bottom:1px dashed #eee;padding-bottom:5px;">
+                            <span>${db[k].n} (x${db[k].q})</span><span>${currentCurrency.symbol}${localPrice}</span></div>`; 
             } 
         }
-        
-        let discount = 0;
-        if(items >= 3) discount = 0.10;
-        
-        let finalTotal = total * (1 - discount);
-        
+        let finalTotal = Math.round(totalUSD * currentCurrency.rate);
         document.getElementById('summary-list').innerHTML = html || '<p style="color:#94a3b8; font-style:italic;">No devices selected yet.</p>';
-        document.getElementById('total-price').innerText = '$' + finalTotal.toFixed(2);
+        document.getElementById('total-price').innerText = `${currentCurrency.symbol}${finalTotal}`;
     }
+
+    window.onload = detectUserRegion;
 </script>
 </body>
 </html>

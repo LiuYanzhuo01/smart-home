@@ -3,14 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Home Hub | Security &amp; Automation Systems</title>
+    <title>Smart Home Hub | Global Content Silos</title>
     <style>
         :root { --primary: #2563eb; --dark: #0f172a; --text: #334155; --bg: #f8fafc; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.7; }
-        header { background: linear-gradient(135deg, #1e1b4b, #2563eb); color: white; padding: 6rem 2rem 5rem; text-align: center; }
+        header { background: linear-gradient(135deg, #1e1b4b, #2563eb); color: white; padding: 5rem 2rem 4rem; text-align: center; }
         header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; color: #ffffff; }
         header p { font-size: 1.2rem; color: #e2e8f0; max-width: 600px; margin: 0 auto; }
+        
+        /* Geo-IP 提示条 */
+        .geo-bar { background: #0f172a; color: #10b981; text-align: center; padding: 0.5rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; }
         
         .container { max-width: 1100px; margin: -3rem auto 4rem; padding: 0 2rem; position: relative; z-index: 10; }
         .silo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 4rem; }
@@ -33,6 +36,11 @@
     </style>
 </head>
 <body>
+<!-- 顶部 IP 识别条 -->
+<div class="geo-bar" id="geo-bar">
+    📍 Detecting your location...
+</div>
+
 <header>
     <h1>Master Your Smart Home</h1>
     <p>Whether you want to secure your property or automate your daily routines, we have the ultimate guides for you.</p>
@@ -42,26 +50,26 @@
     <div class="silo-grid">
         <div class="card">
             <h2>🛡️ Smart Security</h2>
-            <p>Protecting your home is the first step. Explore our macro-level guides on how to choose the <strong>best smart home security system</strong>. We cover everything from AI cameras to smart locks and compatibility checks with your current ecosystem.</p>
+            <p>Protecting your home is the first step. Explore our macro-level guides on how to choose the <strong>best smart home security system</strong>.</p>
             <a href="method.html" class="btn">Explore Security Hub →</a>
         </div>
         
         <div class="card" style="border-top-color: #8b5cf6;">
             <h2>🤖 Home Automation</h2>
-            <p>Ready to make your home smarter? Dive into our <strong>smart home devices for beginners</strong> guides. Use our AI package builder to calculate costs and discover the perfect setup for your living situation.</p>
+            <p>Ready to make your home smarter? Dive into our <strong>smart home devices for beginners</strong> guides. Use our AI package builder.</p>
             <a href="simulator.html" class="btn" style="background: #8b5cf6;">Explore Automation Hub →</a>
         </div>
     </div>
 
     <div class="about-section">
         <h2>Why Choose Our Guides?</h2>
-        <p>Navigating the smart home market can be overwhelming. With hundreds of brands and protocols, it's hard to know where to start. We simplify the process by breaking down complex topics into easy-to-understand guides, ensuring you make informed decisions.</p>
+        <p>Navigating the smart home market can be overwhelming. We simplify the process by breaking down complex topics into easy-to-understand guides, ensuring you make informed decisions.</p>
         
         <div class="features-row">
             <div class="feature-item">
-                <div class="feature-icon">🔍</div>
-                <h4>Deep Research</h4>
-                <p style="font-size: 0.9rem;">We test and analyze the latest AI technology and protocols.</p>
+                <div class="feature-icon">🌍</div>
+                <h4>Geo-Personalized</h4>
+                <p style="font-size: 0.9rem;">We automatically adapt our recommendations based on your global region.</p>
             </div>
             <div class="feature-item">
                 <div class="feature-icon">🤝</div>
@@ -76,5 +84,21 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Geo-IP 通用检测脚本
+    async function initGeoIP() {
+        try {
+            const res = await fetch('https://ipapi.co/json/');
+            const data = await res.json();
+            const bar = document.getElementById('geo-bar');
+            bar.innerHTML = `📍 Your Location: ${data.country_name} (${data.country_code}) | Shipping & Currency adapted for you.`;
+            bar.style.color = '#60a5fa';
+        } catch (e) {
+            document.getElementById('geo-bar').innerText = "⚠️ Location detection failed. Showing default global site.";
+        }
+    }
+    window.onload = initGeoIP;
+</script>
 </body>
 </html>

@@ -11,6 +11,8 @@
         header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%); color: white; padding: 5rem 2rem 4rem; text-align: center; }
         header h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; color: #ffffff; }
         
+        .geo-bar { background: #0f172a; color: #10b981; text-align: center; padding: 0.5rem; font-size: 0.9rem; font-weight: 600; }
+        
         .breadcrumbs { max-width: 1000px; margin: 1.5rem auto 0; padding: 0 2rem; font-size: 0.95rem; color: #64748b; text-align: center; }
         .breadcrumbs a { color: var(--primary); text-decoration: none; font-weight: 600; }
         
@@ -32,13 +34,14 @@
         .child-links { margin-top: 2rem; padding: 1.5rem; background: #f8fafc; border-radius: 12px; border-left: 4px solid var(--primary); }
         .child-links a { display: block; margin-top: 0.5rem; color: var(--primary); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
         
-        /* 新增底部大按钮 */
         .back-container { max-width: 900px; margin: 0 auto 4rem; padding: 0 2rem; text-align: center; }
         .back-btn { display: inline-block; background: #e2e8f0; color: var(--dark); padding: 1rem 2rem; border-radius: 8px; font-weight: bold; text-decoration: none; transition: 0.3s; }
         .back-btn:hover { background: #cbd5e1; }
     </style>
 </head>
 <body>
+<div class="geo-bar" id="geo-bar">📍 Detecting your location...</div>
+
 <header>
     <h1>Smart Security Overview</h1>
     <p>Your comprehensive guide to protecting what matters most.</p>
@@ -72,9 +75,23 @@
     </div>
 </div>
 
-<!-- 底部返回按钮 -->
 <div class="back-container">
     <a href="index.html" class="back-btn">← Return to Home Hub</a>
 </div>
+
+<script>
+    async function initGeoIP() {
+        try {
+            const res = await fetch('https://ipapi.co/json/');
+            const data = await res.json();
+            const bar = document.getElementById('geo-bar');
+            bar.innerHTML = `📍 Your Location: ${data.country_name} | Security products optimized for your region.`;
+            bar.style.color = '#60a5fa';
+        } catch (e) {
+            document.getElementById('geo-bar').innerText = "⚠️ Location detection failed.";
+        }
+    }
+    window.onload = initGeoIP;
+</script>
 </body>
 </html>

@@ -8,9 +8,10 @@
         :root { --primary: #8b5cf6; --dark: #0f172a; --text: #334155; --bg: #f8fafc; --success: #10b981; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.7; }
-        
         header { background: #1e1b4b; color: white; padding: 4rem 2rem 3rem; text-align: center; }
         header h1 { font-size: 2.5rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem; }
+        
+        .geo-bar { background: #0f172a; color: #10b981; text-align: center; padding: 0.5rem; font-size: 0.9rem; font-weight: 600; }
         
         .breadcrumbs { max-width: 1000px; margin: 1.5rem auto 0; padding: 0 2rem; font-size: 0.95rem; color: #64748b; text-align: center; }
         .breadcrumbs a { color: var(--primary); text-decoration: none; font-weight: 600; }
@@ -42,13 +43,13 @@
         .form-group input, .form-group textarea { width: 100%; padding: 0.8rem; border: 1.5px solid #cbd5e1; border-radius: 8px; outline: none; }
         .btn { background: var(--primary); color: white; padding: 1rem; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; font-size: 1rem; }
 
-        /* 严格遵循层级：只返回上一级 */
         .back-container { max-width: 1100px; margin: 0 auto 4rem; padding: 0 2rem; text-align: center; grid-column: 1 / -1; }
-        .back-btn { display: inline-block; background: var(--primary); color: white; padding: 1rem 2rem; border-radius: 8px; font-weight: bold; text-decoration: none; transition: 0.3s; }
-        .back-btn:hover { background: #6d28d9; }
+        .back-btn { display: inline-block; background: var(--primary); color: white; padding: 1rem 2rem; border-radius: 8px; font-weight: bold; text-decoration: none; }
     </style>
 </head>
 <body>
+<div class="geo-bar" id="geo-bar">📍 Detecting your location...</div>
+
 <header>
     <h1>Community & Resources</h1>
     <p>Everything you need to master your smart home.</p>
@@ -62,7 +63,6 @@
 </nav>
 
 <div class="container">
-    <!-- 左侧：FAQ 与 Blog -->
     <div>
         <div class="section-card">
             <h2>❓ Frequently Asked Questions</h2>
@@ -96,7 +96,6 @@
         </div>
     </div>
 
-    <!-- 右侧：Feedback -->
     <div>
         <div class="section-card">
             <h2>💬 Leave Feedback</h2>
@@ -119,13 +118,22 @@
         </div>
     </div>
 
-    <!-- 严格遵循层级：只返回上一级 Overview -->
     <div class="back-container">
         <a href="simulator.html" class="back-btn">← Return to Automation Overview</a>
     </div>
 </div>
 
 <script>
+    async function initGeoIP() {
+        try {
+            const res = await fetch('https://ipapi.co/json/');
+            const data = await res.json();
+            document.getElementById('geo-bar').innerHTML = `📍 Region: ${data.country_name} | Customer support languages adjusted for your area.`;
+            document.getElementById('geo-bar').style.color = '#60a5fa';
+        } catch (e) { document.getElementById('geo-bar').innerText = "⚠️ Geo-IP failed."; }
+    }
+    window.onload = initGeoIP;
+
     function toggleFaq(el) { const a = el.nextElementSibling; a.classList.toggle('show'); el.querySelector('span').innerText = a.classList.contains('show') ? '▲' : '▼'; }
     function searchFaq(input) {
         const filter = input.value.toLowerCase();
